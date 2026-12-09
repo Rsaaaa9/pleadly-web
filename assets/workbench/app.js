@@ -224,7 +224,7 @@
 
   function renderTopActions(page) {
     const box = $("#topActions");
-    box.innerHTML = `<a class="top-link" href="qinghe-about.html">项目介绍</a><a class="top-link" href="index.html">作品集</a><span class="top-status"><i></i>本地引擎 · 0 依赖</span>`;
+    box.innerHTML = `<a class="top-link" href="qinghe-about.html">项目介绍</a><a class="top-link" href="index.html">作品集</a><span class="top-status"><i></i>规则/LLM · 0 依赖</span>`;
   }
 
   /* ------------------------------------------------------------------------
