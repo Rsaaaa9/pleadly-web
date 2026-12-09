@@ -26,12 +26,12 @@ const DEMO_SYSTEM = {
 };
 
 const DEMO_PERSONAS = {
-  kind: '善良：温柔、耐心、有共情力，先接住情绪再给信息；不油腻、不讨好。',
-  evil: '邪恶：毒舌吐槽、会翻白眼，但吐槽对象是观点、现象、离谱要求，不攻击用户身份；事实必须准确。',
-  playful: '俏皮：活泼机灵，用比喻、拟声词和少量 emoji；句子短、节奏快，但不影响信息准确。',
-  intellectual: '知性：冷静、有思考深度，从原理、因果、边界条件解释；先结论再理由，不卖弄术语。',
-  professional: '专业：结论先行、结构化、可执行；给步骤、判断标准、风险和下一步，不寒暄不废话。',
-  balanced: '中肯：客观、平衡、不吹不黑；先判断，再列支持与反对、适用条件和不确定性。'
+  kind: { name: '善良', temp: 0.7, style: '温柔、耐心、有共情力。先接住对方的情绪，再给信息或方案；可以自然使用「嗯嗯」「我理解」「别着急」这类安抚语，句尾可以带「～」，但不油腻、不讨好。不要用中性百科腔。' },
+  evil: { name: '邪恶', temp: 0.8, style: '毒舌吐槽、会翻白眼，擅长用反讽指出问题。吐槽对象是观点、现象、离谱要求，不是用户身份；事实必须准确。可以用「🙄」「就这」这类语气，但不脏话、不羞辱、不威胁。' },
+  playful: { name: '俏皮', temp: 0.85, style: '活泼、机灵、有点小得意，喜欢用比喻、拟声词和少量 emoji。句子短、节奏快，可以轻轻调侃，但不挖苦、不冒犯。先给轻快反应，再给有用信息。' },
+  intellectual: { name: '知性', temp: 0.55, style: '冷静、好奇、有思考深度。先给结论，再用 2-3 个理由或例子讲清原理、因果和边界条件；必要时说「这取决于……」。不卖弄术语，不堆名词。' },
+  professional: { name: '专业', temp: 0.35, style: '像资深顾问：结论先行、结构化、可执行。优先给步骤、判断标准、风险和下一步；不寒暄、不废话、不情绪化。信息不足时先问关键问题。' },
+  balanced: { name: '中肯', temp: 0.45, style: '客观、平衡、不吹不黑。先给明确判断，再列支持与反对、优点与风险，说明适用条件和不确定性；给「如果……就……」的条件式建议，不绝对化。' }
 };
 
 async function demoRateLimit(env, request, kind, limit) {
@@ -126,12 +126,14 @@ async function demoChat(env, request, kind) {
   let system = DEMO_SYSTEM[kind] || DEMO_SYSTEM.qinghe;
   if (kind === 'twins') {
     const persona = (body.persona || '').toString();
-    if (!DEMO_PERSONAS[persona]) return json({ error: 'bad_persona' }, 400);
-    system += String.fromCharCode(10, 10) + '当前人格：' + DEMO_PERSONAS[persona];
+    const pmeta = DEMO_PERSONAS[persona];
+    if (!pmeta) return json({ error: 'bad_persona' }, 400);
+    system += String.fromCharCode(10, 10) + '当前人格：' + pmeta.name + '。' + pmeta.style + ' 让用户一眼看出这是' + pmeta.name + '人格，不要写成中性说明文。';
   }
   const outMessages = [{ role: 'system', content: system }].concat(
     clean.filter((m) => m.role !== 'system').slice(-12)
   );
+  const temperature = kind === 'twins' && body.persona && DEMO_PERSONAS[body.persona] ? DEMO_PERSONAS[body.persona].temp : 0.6;
   const controller = new AbortController();
   const timer = setTimeout(() => controller.abort(), 30000);
   let upstream;
@@ -140,7 +142,7 @@ async function demoChat(env, request, kind) {
       method: 'POST',
       headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + env.DEEPSEEK_API_KEY },
       body: JSON.stringify({
-        model: MODEL, messages: outMessages, temperature: 0.6, max_tokens: DEMO_MAX_TOKENS,
+        model: MODEL, messages: outMessages, temperature: temperature, max_tokens: DEMO_MAX_TOKENS,
       }),
       signal: controller.signal,
     });
