@@ -30,6 +30,18 @@
 
 完整版是本地 Python 引擎（5 个页面、200 FAQ、1200 条评估用例），源码：[douyin-ai-customer-service](https://github.com/Rsaaaa9/douyin-ai-customer-service)。
 
+## AI 模式（密码）
+
+青禾工作台和 Twins 都支持「AI 模式」：
+
+- 页面上的「AI 模式」按钮输入访问密码后，聊天会调用 `https://api.pleadly.top/qinghe/chat` 或 `/twins/chat`；
+- 密码只通过 Worker secret `SITE_PASSWORD` 保存，页面源码和仓库里没有密码；
+- 解锁后浏览器只保存 2 小时短期 token，密码不写入浏览器存储；
+- 未解锁、密码错误、限流或上游失败时，自动回退到静态规则/离线演示；
+- 青禾的订单、售后、WISMO、转人工仍由规则引擎决定，大模型只按事实卡组织语言。
+
+Worker 侧每天有全局和单 IP 预算，避免公开链接被刷爆；具体见 `backend/DEPLOY.md`。
+
 ## 技术
 
 - 纯 HTML + CSS + JavaScript，零构建、零外部字体/图标/图表库。

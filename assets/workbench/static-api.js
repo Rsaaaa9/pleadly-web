@@ -9,9 +9,9 @@
   var nativeFetch = window.fetch.bind(window);
   var BASE = "assets/workbench/data/";
   var AI_BASE = "https://api.pleadly.top";
-  var AI_KEY = "qh_ai_pw";
-  var aiPassword = "";
-  try { aiPassword = sessionStorage.getItem(AI_KEY) || ""; } catch (e) {}
+  var AI_KEY = "qh_ai_token";
+  var aiToken = "";
+  try { aiToken = sessionStorage.getItem(AI_KEY) || ""; } catch (e) {}
   var ready = Promise.all([
     "faq.json", "products.json", "policy.json", "orders.json",
     "after_sales.json", "cases.json", "demo_turns.json"
@@ -582,13 +582,13 @@
   function updateAiUI() {
     var fab = aiFab();
     if (!fab) return;
-    fab.classList.toggle("unlocked", !!aiPassword);
+    fab.classList.toggle("unlocked", !!aiToken);
     var t = aiText();
-    if (t) t.textContent = aiPassword ? "AI 已解锁" : "AI 模式";
+    if (t) t.textContent = aiToken ? "AI 已解锁" : "AI 模式";
   }
 
   function clearAi() {
-    aiPassword = "";
+    aiToken = "";
     try { sessionStorage.removeItem(AI_KEY); } catch (e) {}
     updateAiUI();
   }
@@ -620,14 +620,16 @@
     try {
       var resp = await nativeFetch(AI_BASE + "/demo/auth", {
         method: "POST", headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ password: password })
+        body: JSON.stringify({ password: password, kind: "qinghe" })
       });
       if (!resp.ok) {
         if (e) e.textContent = resp.status === 401 ? "密码不对，请重试" : "AI 服务暂时不可用（" + resp.status + "）";
         return;
       }
-      aiPassword = password;
-      try { sessionStorage.setItem(AI_KEY, password); } catch (err) {}
+      var auth = await resp.json().catch(function () { return {}; });
+      if (!auth.token) { if (e) e.textContent = "AI 服务返回异常"; return; }
+      aiToken = auth.token;
+      try { sessionStorage.setItem(AI_KEY, aiToken); } catch (err) {}
       updateAiUI();
       closeGate();
     } catch (err) {
@@ -637,8 +639,17 @@
     }
   }
 
+  function cleanLlm(text) {
+    return String(text || "")
+      .replace(/\*\*/g, "")
+      .replace(/^#{1,6}\s+/gm, "")
+      .replace(/`{1,3}/g, "")
+      .replace(/<[^>]+>/g, "")
+      .trim();
+  }
+
   async function llmAnswer(text, res, data) {
-    if (!aiPassword || res.route === "human" || res.pending || (res.cards && res.cards.length)) return res;
+    if (!aiToken || res.route === "human" || res.pending || (res.cards && res.cards.length)) return res;
     try {
       var fact = res.answer || "";
       var messages = [
@@ -651,15 +662,15 @@
         ].join(String.fromCharCode(10)) }
       ];
       var resp = await nativeFetch(AI_BASE + "/qinghe/chat", {
-        method: "POST", headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ password: aiPassword, messages: messages })
+        method: "POST", headers: { "Content-Type": "application/json", "Authorization": "Bearer " + aiToken },
+        body: JSON.stringify({ messages: messages })
       });
       if (resp.status === 401) { clearAi(); return res; }
       if (!resp.ok) return res;
       var out = await resp.json();
       if (!out || !out.content) return res;
       var next = Object.assign({}, res, {
-        answer: out.content,
+        answer: cleanLlm(out.content),
         trace: (res.trace || []).concat(["大模型 → 按事实卡组织回答"]),
         steps: (res.steps || []).concat([{ kind: "answer", title: "大模型回答", detail: "事实卡不变，只调整表达" }])
       });
@@ -674,7 +685,7 @@
     if (!fab) return;
     updateAiUI();
     fab.addEventListener("click", function () {
-      if (aiPassword) { clearAi(); return; }
+      if (aiToken) { clearAi(); return; }
       openGate("");
     });
     document.getElementById("aiCancel")?.addEventListener("click", closeGate);

@@ -53,6 +53,26 @@ curl -X POST "https://<你的后端>/admin/codes" \
 > 小红书对个人号没有自动发码接口，用「半自动取码」即可；量大后再接第三方自动发货平台。
 > 后端已配定时任务：每 30 分钟清理已兑换的码 + 未售码少于 5 个时自动补到 20 个（默认面额 60 积分）。
 
+## 作品集 AI 模式
+
+青禾和 Twins 的 AI 模式复用本 Worker：
+
+```text
+POST /demo/auth      {password, kind:"qinghe"|"twins"} -> {token, expiresIn}
+POST /qinghe/chat    Authorization: Bearer <token>  {messages}
+POST /twins/chat     Authorization: Bearer <token>  {persona, messages}
+```
+
+设置访问密码（不要写进仓库）：
+
+```bash
+cd backend
+wrangler secret put SITE_PASSWORD
+wrangler deploy
+```
+
+`SITE_PASSWORD` 只存在 Worker secret 中；`/demo/auth` 用 SHA-256 + 定长比较，失败 5 次/15 分钟锁定；token 有效期 2 小时；每日每站 150 次、每 IP 30 次，超出返回 429。未配置 `SITE_PASSWORD` 时失败关闭。
+
 ## 五、安全说明（诚实边界）
 
 - **已防住**：伪造码（码在服务端白名单，且格式 2^80 熵）、重复兑换（服务端标记已用）、改 localStorage 刷积分（余额在服务端）、泄露你的 DeepSeek key（只存环境变量）。
