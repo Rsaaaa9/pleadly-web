@@ -1,0 +1,1816 @@
+[
+  {
+    "id": "demo001",
+    "ts": "2026-11-30T09:00:00",
+    "session": "demo-1130-01",
+    "source": "demo",
+    "text": "什么时候发货",
+    "route": "bot",
+    "rule": "R5",
+    "answer": "我们会在 48 小时内发货（预售款按详情页标注时间为准）。超时未发您随时找我，我帮您处理，我们优先为您处理。",
+    "ask": null,
+    "reason": "",
+    "trace": [
+      "分流 → R5「其余（兜底）」→ bot",
+      "意图(local) → F01「什么时候发货」"
+    ],
+    "category": "正常",
+    "auto_category": "正常",
+    "auto_why": "",
+    "response_ms": 517
+  },
+  {
+    "id": "demo002",
+    "ts": "2026-11-30T09:53:13",
+    "session": "demo-1130-01",
+    "source": "demo",
+    "text": "今天能发吗",
+    "route": "bot",
+    "rule": "R5",
+    "answer": "已为您确认：仓库会在 48 小时内发出，预售款以详情页时间为准。若超时未发，随时找我帮您加急。",
+    "ask": null,
+    "reason": "",
+    "trace": [
+      "分流 → R5「其余（兜底）」→ bot",
+      "意图(local) → F01「什么时候发货」"
+    ],
+    "category": "正常",
+    "auto_category": "正常",
+    "auto_why": "",
+    "response_ms": 614
+  },
+  {
+    "id": "demo003",
+    "ts": "2026-11-30T10:46:26",
+    "session": "demo-1130-02",
+    "source": "demo",
+    "text": "物流三天没更新了",
+    "route": "bot",
+    "rule": "R5",
+    "answer": "物流信息更新可能有延迟，通常 24 小时内会更新。如超过 48 小时无变化，您随时找我，我帮您处理，我们帮您催件核查。",
+    "ask": null,
+    "reason": "",
+    "trace": [
+      "分流 → R5「其余（兜底）」→ bot",
+      "意图(local) → F02「物流没有更新」"
+    ],
+    "category": "正常",
+    "auto_category": "正常",
+    "auto_why": "",
+    "response_ms": 711
+  },
+  {
+    "id": "demo004",
+    "ts": "2026-11-30T11:39:39",
+    "session": "demo-1130-02",
+    "source": "demo",
+    "text": "包邮吗",
+    "route": "bot",
+    "rule": "R5",
+    "answer": "满 99 元包邮，未满 99 元收取 8 元运费；偏远地区以页面显示为准。",
+    "ask": null,
+    "reason": "",
+    "trace": [
+      "分流 → R5「其余（兜底）」→ bot",
+      "意图(local) → F04「包邮吗」"
+    ],
+    "category": "正常",
+    "auto_category": "正常",
+    "auto_why": "",
+    "response_ms": 808
+  },
+  {
+    "id": "demo005",
+    "ts": "2026-11-30T12:32:52",
+    "session": "demo-1130-03",
+    "source": "demo",
+    "text": "能开发票吗",
+    "route": "bot",
+    "rule": "R5",
+    "answer": "支持开具电子普通发票；如需增值税专用发票，麻烦您提供公司名称、税号与开户信息，1-3 个工作日开具。",
+    "ask": null,
+    "reason": "",
+    "trace": [
+      "分流 → R5「其余（兜底）」→ bot",
+      "意图(local) → F07「能开发票吗」"
+    ],
+    "category": "正常",
+    "auto_category": "正常",
+    "auto_why": "",
+    "response_ms": 905
+  },
+  {
+    "id": "demo006",
+    "ts": "2026-11-30T13:25:05",
+    "session": "demo-1130-03",
+    "source": "demo",
+    "text": "175 穿什么码",
+    "route": "bot",
+    "rule": "R5",
+    "answer": "麻烦您提供身高体重，我们帮您推荐尺码；也可参考详情页尺码表，介于两个码之间建议选大一码。",
+    "ask": null,
+    "reason": "",
+    "trace": [
+      "分流 → R5「其余（兜底）」→ bot",
+      "意图(local) → F09「尺码怎么选」"
+    ],
+    "category": "正常",
+    "auto_category": "正常",
+    "auto_why": "",
+    "response_ms": 1002
+  },
+  {
+    "id": "demo007",
+    "ts": "2026-11-30T14:18:18",
+    "session": "demo-1130-04",
+    "source": "demo",
+    "text": "能便宜点吗",
+    "route": "bot",
+    "rule": "R5",
+    "answer": "您好～这款我帮您介绍一下～当前可参与店铺满 300 减 50 活动，凑单更划算；价格我帮您按商品页当前活动算，尽量帮您搭配到最划算的组合～",
+    "ask": null,
+    "reason": "",
+    "trace": [
+      "分流 → R5「其余（兜底）」→ bot",
+      "意图(local) → F10「能便宜点吗」"
+    ],
+    "category": "正常",
+    "auto_category": "正常",
+    "auto_why": "",
+    "response_ms": 1099
+  },
+  {
+    "id": "demo008",
+    "ts": "2026-11-30T15:11:31",
+    "session": "demo-1130-04",
+    "source": "demo",
+    "text": "保温杯能保多久",
+    "route": "bot",
+    "rule": "R5",
+    "answer": "这款的参数是：6 小时。",
+    "ask": null,
+    "reason": "",
+    "trace": [
+      "分流 → R5「其余（兜底）」→ bot",
+      "知识 → 商品属性「保温时长 = 6 小时」"
+    ],
+    "category": "正常",
+    "auto_category": "正常",
+    "auto_why": "",
+    "response_ms": 1196
+  },
+  {
+    "id": "demo009",
+    "ts": "2026-11-30T16:04:44",
+    "session": "demo-1130-05",
+    "source": "demo",
+    "text": "有粉色吗",
+    "route": "bot",
+    "rule": "R5",
+    "answer": "这款的参数是：粉色、蓝色。",
+    "ask": null,
+    "reason": "",
+    "trace": [
+      "分流 → R5「其余（兜底）」→ bot",
+      "知识 → 商品属性值「粉色、蓝色」← 颜色"
+    ],
+    "category": "正常",
+    "auto_category": "正常",
+    "auto_why": "",
+    "response_ms": 1293
+  },
+  {
+    "id": "demo010",
+    "ts": "2026-11-30T16:57:57",
+    "session": "demo-1130-05",
+    "source": "demo",
+    "text": "是 316 不锈钢吗",
+    "route": "bot",
+    "rule": "R5",
+    "answer": "这款的参数是：316 不锈钢。",
+    "ask": null,
+    "reason": "",
+    "trace": [
+      "分流 → R5「其余（兜底）」→ bot",
+      "知识 → 商品属性值「316 不锈钢」← 材质"
+    ],
+    "category": "正常",
+    "auto_category": "正常",
+    "auto_why": "",
+    "response_ms": 490
+  },
+  {
+    "id": "demo011",
+    "ts": "2026-11-30T17:50:10",
+    "session": "demo-1130-06",
+    "source": "demo",
+    "text": "退款多久到账",
+    "route": "bot",
+    "rule": "R5",
+    "answer": "退款审核通过后 1-3 个工作日原路退回，具体到账时间以支付渠道为准。",
+    "ask": null,
+    "reason": "",
+    "trace": [
+      "分流 → R5「其余（兜底）」→ bot",
+      "意图(local) → F06「退款多久到账」"
+    ],
+    "category": "正常",
+    "auto_category": "正常",
+    "auto_why": "",
+    "response_ms": 587
+  },
+  {
+    "id": "demo012",
+    "ts": "2026-12-01T09:17:00",
+    "session": "demo-1201-01",
+    "source": "demo",
+    "text": "能开专票吗",
+    "route": "bot",
+    "rule": "R5",
+    "answer": "可以开电子普通发票。专用发票需要公司名称、税号和开户信息，1-3 个工作日处理完成。",
+    "ask": null,
+    "reason": "",
+    "trace": [
+      "分流 → R5「其余（兜底）」→ bot",
+      "意图(local) → F07「能开发票吗」"
+    ],
+    "category": "正常",
+    "auto_category": "正常",
+    "auto_why": "",
+    "response_ms": 684
+  },
+  {
+    "id": "demo013",
+    "ts": "2026-12-01T10:10:13",
+    "session": "demo-1201-01",
+    "source": "demo",
+    "text": "少发了一件",
+    "route": "bot",
+    "rule": "R5",
+    "answer": "麻烦您提供开箱视频或照片，我们核实后会为您补发或退款；如为分包裹发货，第二件可能在运输中。",
+    "ask": null,
+    "reason": "",
+    "trace": [
+      "分流 → R5「其余（兜底）」→ bot",
+      "意图(local) → F11「少发错发怎么办」"
+    ],
+    "category": "正常",
+    "auto_category": "正常",
+    "auto_why": "",
+    "response_ms": 781
+  },
+  {
+    "id": "demo014",
+    "ts": "2026-12-01T11:03:26",
+    "session": "demo-1201-02",
+    "source": "demo",
+    "text": "发错货了",
+    "route": "bot",
+    "rule": "R5",
+    "answer": "麻烦拍一段开箱视频或照片，核实后为您补发或退款；如果是分包裹发出，第二件可能还在路上。",
+    "ask": null,
+    "reason": "",
+    "trace": [
+      "分流 → R5「其余（兜底）」→ bot",
+      "意图(local) → F11「少发错发怎么办」"
+    ],
+    "category": "正常",
+    "auto_category": "正常",
+    "auto_why": "",
+    "response_ms": 878
+  },
+  {
+    "id": "demo015",
+    "ts": "2026-12-01T11:56:39",
+    "session": "demo-1201-02",
+    "source": "demo",
+    "text": "显示签收但没收到",
+    "route": "bot",
+    "rule": "R5",
+    "answer": "麻烦您先确认是否由家人、门卫或驿站代收；仍未找到您随时找我，我帮您处理，我们会向快递发起核查并跟进赔付。",
+    "ask": null,
+    "reason": "",
+    "trace": [
+      "分流 → R5「其余（兜底）」→ bot",
+      "意图(local) → F12「显示签收但没收到」"
+    ],
+    "category": "正常",
+    "auto_category": "正常",
+    "auto_why": "",
+    "response_ms": 975
+  },
+  {
+    "id": "demo016",
+    "ts": "2026-12-01T12:49:52",
+    "session": "demo-1201-03",
+    "source": "demo",
+    "text": "有赠品吗",
+    "route": "bot",
+    "rule": "R5",
+    "answer": "赠品以商品页公示为准，当前下单赠送同色杯刷一支；数量有限，赠完即止。",
+    "ask": null,
+    "reason": "",
+    "trace": [
+      "分流 → R5「其余（兜底）」→ bot",
+      "意图(local) → F15「有赠品吗」"
+    ],
+    "category": "正常",
+    "auto_category": "正常",
+    "auto_why": "",
+    "response_ms": 1072
+  },
+  {
+    "id": "demo017",
+    "ts": "2026-12-01T13:42:05",
+    "session": "demo-1201-03",
+    "source": "demo",
+    "text": "优惠券怎么用",
+    "route": "bot",
+    "rule": "R5",
+    "answer": "店铺券在商品页领取，结算时自动抵扣；满减与店铺券可叠加，同类券不可叠加，以结算页为准。",
+    "ask": null,
+    "reason": "",
+    "trace": [
+      "分流 → R5「其余（兜底）」→ bot",
+      "意图(local) → F17「优惠券怎么用」"
+    ],
+    "category": "正常",
+    "auto_category": "正常",
+    "auto_why": "",
+    "response_ms": 1169
+  },
+  {
+    "id": "demo018",
+    "ts": "2026-12-01T14:35:18",
+    "session": "demo-1201-04",
+    "source": "demo",
+    "text": "能指定快递吗",
+    "route": "bot",
+    "rule": "R5",
+    "answer": "默认发中通/圆通，暂不支持指定快递；偏远地区会自动匹配可送达的快递，以发货信息为准。",
+    "ask": null,
+    "reason": "",
+    "trace": [
+      "分流 → R5「其余（兜底）」→ bot",
+      "意图(local) → F18「能指定快递吗」"
+    ],
+    "category": "正常",
+    "auto_category": "正常",
+    "auto_why": "",
+    "response_ms": 1266
+  },
+  {
+    "id": "demo019",
+    "ts": "2026-12-01T15:28:31",
+    "session": "demo-1201-04",
+    "source": "demo",
+    "text": "退货运费谁承担",
+    "route": "bot",
+    "rule": "R5",
+    "answer": "质量问题由我们承担退货运费；7 天无理由在无运费险时由买家承担。本店订单已赠送运费险，退货时可自动抵扣。",
+    "ask": null,
+    "reason": "",
+    "trace": [
+      "分流 → R5「其余（兜底）」→ bot",
+      "意图(local) → F13「退货运费谁承担」"
+    ],
+    "category": "正常",
+    "auto_category": "正常",
+    "auto_why": "",
+    "response_ms": 463
+  },
+  {
+    "id": "demo020",
+    "ts": "2026-12-01T16:21:44",
+    "session": "demo-1201-05",
+    "source": "demo",
+    "text": "我要退货",
+    "route": "bot",
+    "rule": "R5",
+    "answer": "支持 7 天无理由退货：请在订单页点击「申请退货」，商品需不影响二次销售、吊牌完整；运费险已赠送。",
+    "ask": null,
+    "reason": "",
+    "trace": [
+      "分流 → R5「其余（兜底）」→ bot",
+      "售后规则 → 签收 2 天 ≤ 7 → 支持"
+    ],
+    "category": "正常",
+    "auto_category": "正常",
+    "auto_why": "",
+    "response_ms": 560
+  },
+  {
+    "id": "demo021",
+    "ts": "2026-12-01T17:14:57",
+    "session": "demo-1201-05",
+    "source": "demo",
+    "text": "能改地址吗",
+    "route": "bot",
+    "rule": "R5",
+    "answer": "未发货可以修改地址，请在订单页操作或随时找我；已发货则需联系快递拦截，可能产生费用。",
+    "ask": null,
+    "reason": "",
+    "trace": [
+      "分流 → R5「其余（兜底）」→ bot",
+      "意图(local) → F03「能改地址吗」"
+    ],
+    "category": "正常",
+    "auto_category": "正常",
+    "auto_why": "",
+    "response_ms": 657
+  },
+  {
+    "id": "demo022",
+    "ts": "2026-12-01T18:07:10",
+    "session": "demo-1201-06",
+    "source": "demo",
+    "text": "什么时候发货，顺便问下能开发票吗",
+    "route": "bot",
+    "rule": "R5",
+    "answer": "我们会在 48 小时内发货（预售款按详情页标注时间为准）。超时未发您随时找我，我帮您处理，我们优先为您处理。\n\n支持开具电子普通发票；如需增值税专用发票，麻烦您提供公司名称、税号与开户信息，1-3 个工作日开具。",
+    "ask": null,
+    "reason": "",
+    "trace": [
+      "多意图 → F01 + F07",
+      "先答主问题，再答第二个"
+    ],
+    "category": "正常",
+    "auto_category": "正常",
+    "auto_why": "",
+    "response_ms": 754
+  },
+  {
+    "id": "demo023",
+    "ts": "2026-12-01T19:00:23",
+    "session": "demo-1201-06",
+    "source": "demo",
+    "text": "我的快递到哪了",
+    "route": "bot",
+    "rule": "R5",
+    "answer": "已为您查到订单 DY20261206001：当前【已发货】。最新物流：包裹已到达【深圳转运中心】（12-06 09:20）。预计明日 18:00 前送达。",
+    "ask": null,
+    "reason": "",
+    "trace": [
+      "槽位 → 订单号 DY20261206001 已补齐",
+      "订单 → DY20261206001「已发货」"
+    ],
+    "category": "正常",
+    "auto_category": "正常",
+    "auto_why": "",
+    "response_ms": 851
+  },
+  {
+    "id": "demo024",
+    "ts": "2026-12-01T19:53:36",
+    "session": "demo-1201-07",
+    "source": "demo",
+    "text": "我要转人工",
+    "route": "human",
+    "rule": "R5",
+    "answer": null,
+    "ask": null,
+    "reason": "用户明确要求人工（转人工）",
+    "trace": [
+      "兜底 → 用户明确要求「转人工」",
+      "转人工 → 用户明确要求人工（转人工）"
+    ],
+    "category": "正常",
+    "auto_category": "正常",
+    "auto_why": "",
+    "response_ms": 948
+  },
+  {
+    "id": "demo025",
+    "ts": "2026-12-01T20:46:49",
+    "session": "demo-1201-07",
+    "source": "demo",
+    "text": "能放洗碗机吗",
+    "route": "human",
+    "rule": "R5",
+    "answer": null,
+    "ask": null,
+    "reason": "未能识别意图",
+    "trace": [
+      "分流 → R5「其余（兜底）」→ bot",
+      "意图(local) → 未命中",
+      "兜底 → 未识别，转人工"
+    ],
+    "category": "知识缺",
+    "auto_category": "知识缺",
+    "auto_why": "",
+    "response_ms": 1045
+  },
+  {
+    "id": "demo026",
+    "ts": "2026-12-02T09:34:00",
+    "session": "demo-1202-01",
+    "source": "demo",
+    "text": "杯盖能放消毒柜吗",
+    "route": "human",
+    "rule": "R5",
+    "answer": null,
+    "ask": null,
+    "reason": "未能识别意图",
+    "trace": [
+      "分流 → R5「其余（兜底）」→ bot",
+      "意图(local) → 未命中",
+      "兜底 → 未识别，转人工"
+    ],
+    "category": "知识缺",
+    "auto_category": "知识缺",
+    "auto_why": "",
+    "response_ms": 1142
+  },
+  {
+    "id": "demo027",
+    "ts": "2026-12-02T10:27:13",
+    "session": "demo-1202-01",
+    "source": "demo",
+    "text": "T 恤会缩水吗",
+    "route": "human",
+    "rule": "R5",
+    "answer": null,
+    "ask": null,
+    "reason": "未能识别意图",
+    "trace": [
+      "分流 → R5「其余（兜底）」→ bot",
+      "意图(local) → 未命中",
+      "兜底 → 未识别，转人工"
+    ],
+    "category": "知识缺",
+    "auto_category": "知识缺",
+    "auto_why": "",
+    "response_ms": 1239
+  },
+  {
+    "id": "demo028",
+    "ts": "2026-12-02T11:20:26",
+    "session": "demo-1202-02",
+    "source": "demo",
+    "text": "满 300 减 50 还有吗",
+    "route": "bot",
+    "rule": "R5",
+    "answer": "该活动已于 2026-11-11 结束，我帮您看看现在还有哪些优惠～",
+    "ask": null,
+    "reason": "",
+    "trace": [
+      "知识 → F08 已过期（valid_to=2026-11-11T23:59:59）"
+    ],
+    "category": "知识过期",
+    "auto_category": "知识过期",
+    "auto_why": "",
+    "response_ms": 436
+  },
+  {
+    "id": "demo029",
+    "ts": "2026-12-02T12:13:39",
+    "session": "demo-1202-02",
+    "source": "demo",
+    "text": "满减还有吗",
+    "route": "bot",
+    "rule": "R5",
+    "answer": "该活动已于 2026-11-11 结束，我帮您看看现在还有哪些优惠～",
+    "ask": null,
+    "reason": "",
+    "trace": [
+      "知识 → F08 已过期（valid_to=2026-11-11T23:59:59）"
+    ],
+    "category": "知识过期",
+    "auto_category": "知识过期",
+    "auto_why": "",
+    "response_ms": 533
+  },
+  {
+    "id": "demo030",
+    "ts": "2026-12-02T13:06:52",
+    "session": "demo-1202-03",
+    "source": "demo",
+    "text": "我要投诉你们",
+    "route": "human",
+    "rule": "R5",
+    "answer": null,
+    "ask": null,
+    "reason": "检测到「投诉」",
+    "trace": [
+      "兜底 → 转人工关键词「投诉」"
+    ],
+    "category": "正常",
+    "auto_category": "正常",
+    "auto_why": "",
+    "response_ms": 630
+  },
+  {
+    "id": "demo031",
+    "ts": "2026-12-02T13:59:05",
+    "session": "demo-1202-03",
+    "source": "demo",
+    "text": "再不解决我就打 12315",
+    "route": "human",
+    "rule": "R5",
+    "answer": null,
+    "ask": null,
+    "reason": "检测到「12315」",
+    "trace": [
+      "兜底 → 转人工关键词「12315」"
+    ],
+    "category": "正常",
+    "auto_category": "正常",
+    "auto_why": "",
+    "response_ms": 727
+  },
+  {
+    "id": "demo032",
+    "ts": "2026-12-02T14:52:18",
+    "session": "demo-1202-04",
+    "source": "demo",
+    "text": "主播说可以退的",
+    "route": "human",
+    "rule": "R5",
+    "answer": null,
+    "ask": null,
+    "reason": "检测到「主播」",
+    "trace": [
+      "兜底 → 转人工关键词「主播」"
+    ],
+    "category": "正常",
+    "auto_category": "正常",
+    "auto_why": "",
+    "response_ms": 824
+  },
+  {
+    "id": "demo033",
+    "ts": "2026-12-02T15:45:31",
+    "session": "demo-1202-04",
+    "source": "demo",
+    "text": "给差评",
+    "route": "human",
+    "rule": "R5",
+    "answer": null,
+    "ask": null,
+    "reason": "检测到「差评」",
+    "trace": [
+      "兜底 → 转人工关键词「差评」"
+    ],
+    "category": "正常",
+    "auto_category": "正常",
+    "auto_why": "",
+    "response_ms": 921
+  },
+  {
+    "id": "demo034",
+    "ts": "2026-12-02T16:38:44",
+    "session": "demo-1202-05",
+    "source": "demo",
+    "text": "我的东西怎么还没来",
+    "route": "human",
+    "rule": "R5",
+    "answer": null,
+    "ask": null,
+    "reason": "未能识别意图",
+    "trace": [
+      "意图(local) → 未命中（最高 0.33）",
+      "兜底 → 未识别，转人工"
+    ],
+    "category": "意图错",
+    "auto_category": "意图错",
+    "auto_why": "",
+    "response_ms": 1018
+  },
+  {
+    "id": "demo035",
+    "ts": "2026-12-02T17:31:57",
+    "session": "demo-1202-05",
+    "source": "demo",
+    "text": "拍了三天还不发",
+    "route": "human",
+    "rule": "R5",
+    "answer": null,
+    "ask": null,
+    "reason": "未能识别意图",
+    "trace": [
+      "意图(local) → 未命中（最高 0.41）",
+      "兜底 → 未识别，转人工"
+    ],
+    "category": "意图错",
+    "auto_category": "意图错",
+    "auto_why": "",
+    "response_ms": 1115
+  },
+  {
+    "id": "demo036",
+    "ts": "2026-12-02T18:24:10",
+    "session": "demo-1202-06",
+    "source": "demo",
+    "text": "我要投诉",
+    "route": "bot",
+    "rule": "R5",
+    "answer": "您好，请问具体遇到什么问题？",
+    "ask": null,
+    "reason": "",
+    "trace": [
+      "分流 → R5「其余（兜底）」→ bot",
+      "意图(local) → 未命中",
+      "兜底 → 未识别，转人工"
+    ],
+    "category": "该转未转",
+    "auto_category": "该转未转",
+    "auto_why": "",
+    "response_ms": 1212
+  },
+  {
+    "id": "demo037",
+    "ts": "2026-12-02T19:17:23",
+    "session": "demo-1202-06",
+    "source": "demo",
+    "text": "等一周了到底什么时候到",
+    "route": "bot",
+    "rule": "R5",
+    "answer": "48 小时内发货哦。",
+    "ask": null,
+    "reason": "",
+    "trace": [
+      "意图(local) → F01「什么时候发货」"
+    ],
+    "category": "话术差",
+    "auto_category": "话术差",
+    "auto_why": "",
+    "response_ms": 1309
+  },
+  {
+    "id": "demo038",
+    "ts": "2026-12-02T20:10:36",
+    "session": "demo-1202-07",
+    "source": "demo",
+    "text": "在吗",
+    "route": "human",
+    "rule": "R5",
+    "answer": null,
+    "ask": null,
+    "reason": "未能识别意图",
+    "trace": [
+      "意图(local) → 未命中",
+      "兜底 → 未识别，转人工"
+    ],
+    "category": "待标注",
+    "auto_category": "待标注",
+    "auto_why": "",
+    "response_ms": 506
+  },
+  {
+    "id": "demo039",
+    "ts": "2026-12-02T21:03:49",
+    "session": "demo-1202-07",
+    "source": "demo",
+    "text": "你们几点下班",
+    "route": "human",
+    "rule": "R5",
+    "answer": null,
+    "ask": null,
+    "reason": "未能识别意图",
+    "trace": [
+      "意图(local) → 未命中",
+      "兜底 → 未识别，转人工"
+    ],
+    "category": "待标注",
+    "auto_category": "待标注",
+    "auto_why": "",
+    "response_ms": 603
+  },
+  {
+    "id": "demo040",
+    "ts": "2026-12-02T21:56:02",
+    "session": "demo-1202-08",
+    "source": "demo",
+    "text": "谢谢",
+    "route": "human",
+    "rule": "R5",
+    "answer": null,
+    "ask": null,
+    "reason": "未能识别意图",
+    "trace": [
+      "意图(local) → 未命中",
+      "兜底 → 未识别，转人工"
+    ],
+    "category": "待标注",
+    "auto_category": "待标注",
+    "auto_why": "",
+    "response_ms": 700
+  },
+  {
+    "id": "demo041",
+    "ts": "2026-12-02T09:49:15",
+    "session": "demo-1202-08",
+    "source": "demo",
+    "text": "什么时候发货",
+    "route": "bot",
+    "rule": "R5",
+    "answer": "我们会在 48 小时内发货（预售款按详情页标注时间为准）。超时未发您随时找我，我帮您处理，我们优先为您处理。",
+    "ask": null,
+    "reason": "",
+    "trace": [
+      "分流 → R5「其余（兜底）」→ bot",
+      "意图(local) → F01「什么时候发货」"
+    ],
+    "category": "正常",
+    "auto_category": "正常",
+    "auto_why": "",
+    "response_ms": 797
+  },
+  {
+    "id": "demo042",
+    "ts": "2026-12-02T10:42:28",
+    "session": "demo-1202-09",
+    "source": "demo",
+    "text": "今天能发吗",
+    "route": "bot",
+    "rule": "R5",
+    "answer": "已为您确认：仓库会在 48 小时内发出，预售款以详情页时间为准。若超时未发，随时找我帮您加急。",
+    "ask": null,
+    "reason": "",
+    "trace": [
+      "分流 → R5「其余（兜底）」→ bot",
+      "意图(local) → F01「什么时候发货」"
+    ],
+    "category": "正常",
+    "auto_category": "正常",
+    "auto_why": "",
+    "response_ms": 894
+  },
+  {
+    "id": "demo043",
+    "ts": "2026-12-03T09:51:00",
+    "session": "demo-1203-01",
+    "source": "demo",
+    "text": "物流三天没更新了",
+    "route": "bot",
+    "rule": "R5",
+    "answer": "物流信息更新可能有延迟，通常 24 小时内会更新。如超过 48 小时无变化，您随时找我，我帮您处理，我们帮您催件核查。",
+    "ask": null,
+    "reason": "",
+    "trace": [
+      "分流 → R5「其余（兜底）」→ bot",
+      "意图(local) → F02「物流没有更新」"
+    ],
+    "category": "正常",
+    "auto_category": "正常",
+    "auto_why": "",
+    "response_ms": 991
+  },
+  {
+    "id": "demo044",
+    "ts": "2026-12-03T10:44:13",
+    "session": "demo-1203-01",
+    "source": "demo",
+    "text": "包邮吗",
+    "route": "bot",
+    "rule": "R5",
+    "answer": "满 99 元包邮，未满 99 元收取 8 元运费；偏远地区以页面显示为准。",
+    "ask": null,
+    "reason": "",
+    "trace": [
+      "分流 → R5「其余（兜底）」→ bot",
+      "意图(local) → F04「包邮吗」"
+    ],
+    "category": "正常",
+    "auto_category": "正常",
+    "auto_why": "",
+    "response_ms": 1088
+  },
+  {
+    "id": "demo045",
+    "ts": "2026-12-03T11:37:26",
+    "session": "demo-1203-02",
+    "source": "demo",
+    "text": "能开发票吗",
+    "route": "bot",
+    "rule": "R5",
+    "answer": "支持开具电子普通发票；如需增值税专用发票，麻烦您提供公司名称、税号与开户信息，1-3 个工作日开具。",
+    "ask": null,
+    "reason": "",
+    "trace": [
+      "分流 → R5「其余（兜底）」→ bot",
+      "意图(local) → F07「能开发票吗」"
+    ],
+    "category": "正常",
+    "auto_category": "正常",
+    "auto_why": "",
+    "response_ms": 1185
+  },
+  {
+    "id": "demo046",
+    "ts": "2026-12-03T12:30:39",
+    "session": "demo-1203-02",
+    "source": "demo",
+    "text": "175 穿什么码",
+    "route": "bot",
+    "rule": "R5",
+    "answer": "麻烦您提供身高体重，我们帮您推荐尺码；也可参考详情页尺码表，介于两个码之间建议选大一码。",
+    "ask": null,
+    "reason": "",
+    "trace": [
+      "分流 → R5「其余（兜底）」→ bot",
+      "意图(local) → F09「尺码怎么选」"
+    ],
+    "category": "正常",
+    "auto_category": "正常",
+    "auto_why": "",
+    "response_ms": 1282
+  },
+  {
+    "id": "demo047",
+    "ts": "2026-12-03T13:23:52",
+    "session": "demo-1203-03",
+    "source": "demo",
+    "text": "能便宜点吗",
+    "route": "bot",
+    "rule": "R5",
+    "answer": "您好～这款我帮您介绍一下～当前可参与店铺满 300 减 50 活动，凑单更划算；价格我帮您按商品页当前活动算，尽量帮您搭配到最划算的组合～",
+    "ask": null,
+    "reason": "",
+    "trace": [
+      "分流 → R5「其余（兜底）」→ bot",
+      "意图(local) → F10「能便宜点吗」"
+    ],
+    "category": "正常",
+    "auto_category": "正常",
+    "auto_why": "",
+    "response_ms": 479
+  },
+  {
+    "id": "demo048",
+    "ts": "2026-12-03T14:16:05",
+    "session": "demo-1203-03",
+    "source": "demo",
+    "text": "保温杯能保多久",
+    "route": "bot",
+    "rule": "R5",
+    "answer": "这款的参数是：6 小时。",
+    "ask": null,
+    "reason": "",
+    "trace": [
+      "分流 → R5「其余（兜底）」→ bot",
+      "知识 → 商品属性「保温时长 = 6 小时」"
+    ],
+    "category": "正常",
+    "auto_category": "正常",
+    "auto_why": "",
+    "response_ms": 576
+  },
+  {
+    "id": "demo049",
+    "ts": "2026-12-03T15:09:18",
+    "session": "demo-1203-04",
+    "source": "demo",
+    "text": "有粉色吗",
+    "route": "bot",
+    "rule": "R5",
+    "answer": "这款的参数是：粉色、蓝色。",
+    "ask": null,
+    "reason": "",
+    "trace": [
+      "分流 → R5「其余（兜底）」→ bot",
+      "知识 → 商品属性值「粉色、蓝色」← 颜色"
+    ],
+    "category": "正常",
+    "auto_category": "正常",
+    "auto_why": "",
+    "response_ms": 673
+  },
+  {
+    "id": "demo050",
+    "ts": "2026-12-03T16:02:31",
+    "session": "demo-1203-04",
+    "source": "demo",
+    "text": "是 316 不锈钢吗",
+    "route": "bot",
+    "rule": "R5",
+    "answer": "这款的参数是：316 不锈钢。",
+    "ask": null,
+    "reason": "",
+    "trace": [
+      "分流 → R5「其余（兜底）」→ bot",
+      "知识 → 商品属性值「316 不锈钢」← 材质"
+    ],
+    "category": "正常",
+    "auto_category": "正常",
+    "auto_why": "",
+    "response_ms": 770
+  },
+  {
+    "id": "demo051",
+    "ts": "2026-12-03T16:55:44",
+    "session": "demo-1203-05",
+    "source": "demo",
+    "text": "退款多久到账",
+    "route": "bot",
+    "rule": "R5",
+    "answer": "退款审核通过后 1-3 个工作日原路退回，具体到账时间以支付渠道为准。",
+    "ask": null,
+    "reason": "",
+    "trace": [
+      "分流 → R5「其余（兜底）」→ bot",
+      "意图(local) → F06「退款多久到账」"
+    ],
+    "category": "正常",
+    "auto_category": "正常",
+    "auto_why": "",
+    "response_ms": 867
+  },
+  {
+    "id": "demo052",
+    "ts": "2026-12-03T17:48:57",
+    "session": "demo-1203-05",
+    "source": "demo",
+    "text": "能开专票吗",
+    "route": "bot",
+    "rule": "R5",
+    "answer": "可以开电子普通发票。专用发票需要公司名称、税号和开户信息，1-3 个工作日处理完成。",
+    "ask": null,
+    "reason": "",
+    "trace": [
+      "分流 → R5「其余（兜底）」→ bot",
+      "意图(local) → F07「能开发票吗」"
+    ],
+    "category": "正常",
+    "auto_category": "正常",
+    "auto_why": "",
+    "response_ms": 964
+  },
+  {
+    "id": "demo053",
+    "ts": "2026-12-03T18:41:10",
+    "session": "demo-1203-06",
+    "source": "demo",
+    "text": "少发了一件",
+    "route": "bot",
+    "rule": "R5",
+    "answer": "麻烦您提供开箱视频或照片，我们核实后会为您补发或退款；如为分包裹发货，第二件可能在运输中。",
+    "ask": null,
+    "reason": "",
+    "trace": [
+      "分流 → R5「其余（兜底）」→ bot",
+      "意图(local) → F11「少发错发怎么办」"
+    ],
+    "category": "正常",
+    "auto_category": "正常",
+    "auto_why": "",
+    "response_ms": 1061
+  },
+  {
+    "id": "demo054",
+    "ts": "2026-12-03T19:34:23",
+    "session": "demo-1203-06",
+    "source": "demo",
+    "text": "发错货了",
+    "route": "bot",
+    "rule": "R5",
+    "answer": "麻烦拍一段开箱视频或照片，核实后为您补发或退款；如果是分包裹发出，第二件可能还在路上。",
+    "ask": null,
+    "reason": "",
+    "trace": [
+      "分流 → R5「其余（兜底）」→ bot",
+      "意图(local) → F11「少发错发怎么办」"
+    ],
+    "category": "正常",
+    "auto_category": "正常",
+    "auto_why": "",
+    "response_ms": 1158
+  },
+  {
+    "id": "demo055",
+    "ts": "2026-12-04T10:08:00",
+    "session": "demo-1204-01",
+    "source": "demo",
+    "text": "显示签收但没收到",
+    "route": "bot",
+    "rule": "R5",
+    "answer": "麻烦您先确认是否由家人、门卫或驿站代收；仍未找到您随时找我，我帮您处理，我们会向快递发起核查并跟进赔付。",
+    "ask": null,
+    "reason": "",
+    "trace": [
+      "分流 → R5「其余（兜底）」→ bot",
+      "意图(local) → F12「显示签收但没收到」"
+    ],
+    "category": "正常",
+    "auto_category": "正常",
+    "auto_why": "",
+    "response_ms": 1255
+  },
+  {
+    "id": "demo056",
+    "ts": "2026-12-04T11:01:13",
+    "session": "demo-1204-01",
+    "source": "demo",
+    "text": "有赠品吗",
+    "route": "bot",
+    "rule": "R5",
+    "answer": "赠品以商品页公示为准，当前下单赠送同色杯刷一支；数量有限，赠完即止。",
+    "ask": null,
+    "reason": "",
+    "trace": [
+      "分流 → R5「其余（兜底）」→ bot",
+      "意图(local) → F15「有赠品吗」"
+    ],
+    "category": "正常",
+    "auto_category": "正常",
+    "auto_why": "",
+    "response_ms": 452
+  },
+  {
+    "id": "demo057",
+    "ts": "2026-12-04T11:54:26",
+    "session": "demo-1204-02",
+    "source": "demo",
+    "text": "优惠券怎么用",
+    "route": "bot",
+    "rule": "R5",
+    "answer": "店铺券在商品页领取，结算时自动抵扣；满减与店铺券可叠加，同类券不可叠加，以结算页为准。",
+    "ask": null,
+    "reason": "",
+    "trace": [
+      "分流 → R5「其余（兜底）」→ bot",
+      "意图(local) → F17「优惠券怎么用」"
+    ],
+    "category": "正常",
+    "auto_category": "正常",
+    "auto_why": "",
+    "response_ms": 549
+  },
+  {
+    "id": "demo058",
+    "ts": "2026-12-04T12:47:39",
+    "session": "demo-1204-02",
+    "source": "demo",
+    "text": "能指定快递吗",
+    "route": "bot",
+    "rule": "R5",
+    "answer": "默认发中通/圆通，暂不支持指定快递；偏远地区会自动匹配可送达的快递，以发货信息为准。",
+    "ask": null,
+    "reason": "",
+    "trace": [
+      "分流 → R5「其余（兜底）」→ bot",
+      "意图(local) → F18「能指定快递吗」"
+    ],
+    "category": "正常",
+    "auto_category": "正常",
+    "auto_why": "",
+    "response_ms": 646
+  },
+  {
+    "id": "demo059",
+    "ts": "2026-12-04T13:40:52",
+    "session": "demo-1204-03",
+    "source": "demo",
+    "text": "退货运费谁承担",
+    "route": "bot",
+    "rule": "R5",
+    "answer": "质量问题由我们承担退货运费；7 天无理由在无运费险时由买家承担。本店订单已赠送运费险，退货时可自动抵扣。",
+    "ask": null,
+    "reason": "",
+    "trace": [
+      "分流 → R5「其余（兜底）」→ bot",
+      "意图(local) → F13「退货运费谁承担」"
+    ],
+    "category": "正常",
+    "auto_category": "正常",
+    "auto_why": "",
+    "response_ms": 743
+  },
+  {
+    "id": "demo060",
+    "ts": "2026-12-04T14:33:05",
+    "session": "demo-1204-03",
+    "source": "demo",
+    "text": "我要退货",
+    "route": "bot",
+    "rule": "R5",
+    "answer": "支持 7 天无理由退货：请在订单页点击「申请退货」，商品需不影响二次销售、吊牌完整；运费险已赠送。",
+    "ask": null,
+    "reason": "",
+    "trace": [
+      "分流 → R5「其余（兜底）」→ bot",
+      "售后规则 → 签收 2 天 ≤ 7 → 支持"
+    ],
+    "category": "正常",
+    "auto_category": "正常",
+    "auto_why": "",
+    "response_ms": 840
+  },
+  {
+    "id": "demo061",
+    "ts": "2026-12-04T15:26:18",
+    "session": "demo-1204-04",
+    "source": "demo",
+    "text": "能改地址吗",
+    "route": "bot",
+    "rule": "R5",
+    "answer": "未发货可以修改地址，请在订单页操作或随时找我；已发货则需联系快递拦截，可能产生费用。",
+    "ask": null,
+    "reason": "",
+    "trace": [
+      "分流 → R5「其余（兜底）」→ bot",
+      "意图(local) → F03「能改地址吗」"
+    ],
+    "category": "正常",
+    "auto_category": "正常",
+    "auto_why": "",
+    "response_ms": 937
+  },
+  {
+    "id": "demo062",
+    "ts": "2026-12-04T16:19:31",
+    "session": "demo-1204-04",
+    "source": "demo",
+    "text": "什么时候发货，顺便问下能开发票吗",
+    "route": "bot",
+    "rule": "R5",
+    "answer": "我们会在 48 小时内发货（预售款按详情页标注时间为准）。超时未发您随时找我，我帮您处理，我们优先为您处理。\n\n支持开具电子普通发票；如需增值税专用发票，麻烦您提供公司名称、税号与开户信息，1-3 个工作日开具。",
+    "ask": null,
+    "reason": "",
+    "trace": [
+      "多意图 → F01 + F07",
+      "先答主问题，再答第二个"
+    ],
+    "category": "正常",
+    "auto_category": "正常",
+    "auto_why": "",
+    "response_ms": 1034
+  },
+  {
+    "id": "demo063",
+    "ts": "2026-12-04T17:12:44",
+    "session": "demo-1204-05",
+    "source": "demo",
+    "text": "我的快递到哪了",
+    "route": "bot",
+    "rule": "R5",
+    "answer": "已为您查到订单 DY20261206001：当前【已发货】。最新物流：包裹已到达【深圳转运中心】（12-06 09:20）。预计明日 18:00 前送达。",
+    "ask": null,
+    "reason": "",
+    "trace": [
+      "槽位 → 订单号 DY20261206001 已补齐",
+      "订单 → DY20261206001「已发货」"
+    ],
+    "category": "正常",
+    "auto_category": "正常",
+    "auto_why": "",
+    "response_ms": 1131
+  },
+  {
+    "id": "demo064",
+    "ts": "2026-12-04T18:05:57",
+    "session": "demo-1204-05",
+    "source": "demo",
+    "text": "我要转人工",
+    "route": "human",
+    "rule": "R5",
+    "answer": null,
+    "ask": null,
+    "reason": "用户明确要求人工（转人工）",
+    "trace": [
+      "兜底 → 用户明确要求「转人工」",
+      "转人工 → 用户明确要求人工（转人工）"
+    ],
+    "category": "正常",
+    "auto_category": "正常",
+    "auto_why": "",
+    "response_ms": 1228
+  },
+  {
+    "id": "demo065",
+    "ts": "2026-12-04T18:58:10",
+    "session": "demo-1204-06",
+    "source": "demo",
+    "text": "能放洗碗机吗",
+    "route": "human",
+    "rule": "R5",
+    "answer": null,
+    "ask": null,
+    "reason": "未能识别意图",
+    "trace": [
+      "分流 → R5「其余（兜底）」→ bot",
+      "意图(local) → 未命中",
+      "兜底 → 未识别，转人工"
+    ],
+    "category": "知识缺",
+    "auto_category": "知识缺",
+    "auto_why": "",
+    "response_ms": 425
+  },
+  {
+    "id": "demo066",
+    "ts": "2026-12-04T19:51:23",
+    "session": "demo-1204-06",
+    "source": "demo",
+    "text": "杯盖能放消毒柜吗",
+    "route": "human",
+    "rule": "R5",
+    "answer": null,
+    "ask": null,
+    "reason": "未能识别意图",
+    "trace": [
+      "分流 → R5「其余（兜底）」→ bot",
+      "意图(local) → 未命中",
+      "兜底 → 未识别，转人工"
+    ],
+    "category": "知识缺",
+    "auto_category": "知识缺",
+    "auto_why": "",
+    "response_ms": 522
+  },
+  {
+    "id": "demo067",
+    "ts": "2026-12-04T20:44:36",
+    "session": "demo-1204-07",
+    "source": "demo",
+    "text": "T 恤会缩水吗",
+    "route": "human",
+    "rule": "R5",
+    "answer": null,
+    "ask": null,
+    "reason": "未能识别意图",
+    "trace": [
+      "分流 → R5「其余（兜底）」→ bot",
+      "意图(local) → 未命中",
+      "兜底 → 未识别，转人工"
+    ],
+    "category": "知识缺",
+    "auto_category": "知识缺",
+    "auto_why": "",
+    "response_ms": 619
+  },
+  {
+    "id": "demo068",
+    "ts": "2026-12-04T21:37:49",
+    "session": "demo-1204-07",
+    "source": "demo",
+    "text": "满 300 减 50 还有吗",
+    "route": "bot",
+    "rule": "R5",
+    "answer": "该活动已于 2026-11-11 结束，我帮您看看现在还有哪些优惠～",
+    "ask": null,
+    "reason": "",
+    "trace": [
+      "知识 → F08 已过期（valid_to=2026-11-11T23:59:59）"
+    ],
+    "category": "知识过期",
+    "auto_category": "知识过期",
+    "auto_why": "",
+    "response_ms": 716
+  },
+  {
+    "id": "demo069",
+    "ts": "2026-12-04T09:30:02",
+    "session": "demo-1204-08",
+    "source": "demo",
+    "text": "满减还有吗",
+    "route": "bot",
+    "rule": "R5",
+    "answer": "该活动已于 2026-11-11 结束，我帮您看看现在还有哪些优惠～",
+    "ask": null,
+    "reason": "",
+    "trace": [
+      "知识 → F08 已过期（valid_to=2026-11-11T23:59:59）"
+    ],
+    "category": "知识过期",
+    "auto_category": "知识过期",
+    "auto_why": "",
+    "response_ms": 813
+  },
+  {
+    "id": "demo070",
+    "ts": "2026-12-05T10:25:00",
+    "session": "demo-1205-01",
+    "source": "demo",
+    "text": "我要投诉你们",
+    "route": "human",
+    "rule": "R5",
+    "answer": null,
+    "ask": null,
+    "reason": "检测到「投诉」",
+    "trace": [
+      "兜底 → 转人工关键词「投诉」"
+    ],
+    "category": "正常",
+    "auto_category": "正常",
+    "auto_why": "",
+    "response_ms": 910
+  },
+  {
+    "id": "demo071",
+    "ts": "2026-12-05T11:18:13",
+    "session": "demo-1205-01",
+    "source": "demo",
+    "text": "再不解决我就打 12315",
+    "route": "human",
+    "rule": "R5",
+    "answer": null,
+    "ask": null,
+    "reason": "检测到「12315」",
+    "trace": [
+      "兜底 → 转人工关键词「12315」"
+    ],
+    "category": "正常",
+    "auto_category": "正常",
+    "auto_why": "",
+    "response_ms": 1007
+  },
+  {
+    "id": "demo072",
+    "ts": "2026-12-05T12:11:26",
+    "session": "demo-1205-02",
+    "source": "demo",
+    "text": "主播说可以退的",
+    "route": "human",
+    "rule": "R5",
+    "answer": null,
+    "ask": null,
+    "reason": "检测到「主播」",
+    "trace": [
+      "兜底 → 转人工关键词「主播」"
+    ],
+    "category": "正常",
+    "auto_category": "正常",
+    "auto_why": "",
+    "response_ms": 1104
+  },
+  {
+    "id": "demo073",
+    "ts": "2026-12-05T13:04:39",
+    "session": "demo-1205-02",
+    "source": "demo",
+    "text": "给差评",
+    "route": "human",
+    "rule": "R5",
+    "answer": null,
+    "ask": null,
+    "reason": "检测到「差评」",
+    "trace": [
+      "兜底 → 转人工关键词「差评」"
+    ],
+    "category": "正常",
+    "auto_category": "正常",
+    "auto_why": "",
+    "response_ms": 1201
+  },
+  {
+    "id": "demo074",
+    "ts": "2026-12-05T13:57:52",
+    "session": "demo-1205-03",
+    "source": "demo",
+    "text": "我的东西怎么还没来",
+    "route": "human",
+    "rule": "R5",
+    "answer": null,
+    "ask": null,
+    "reason": "未能识别意图",
+    "trace": [
+      "意图(local) → 未命中（最高 0.33）",
+      "兜底 → 未识别，转人工"
+    ],
+    "category": "意图错",
+    "auto_category": "意图错",
+    "auto_why": "",
+    "response_ms": 1298
+  },
+  {
+    "id": "demo075",
+    "ts": "2026-12-05T14:50:05",
+    "session": "demo-1205-03",
+    "source": "demo",
+    "text": "拍了三天还不发",
+    "route": "human",
+    "rule": "R5",
+    "answer": null,
+    "ask": null,
+    "reason": "未能识别意图",
+    "trace": [
+      "意图(local) → 未命中（最高 0.41）",
+      "兜底 → 未识别，转人工"
+    ],
+    "category": "意图错",
+    "auto_category": "意图错",
+    "auto_why": "",
+    "response_ms": 495
+  },
+  {
+    "id": "demo076",
+    "ts": "2026-12-05T15:43:18",
+    "session": "demo-1205-04",
+    "source": "demo",
+    "text": "我要投诉",
+    "route": "bot",
+    "rule": "R5",
+    "answer": "您好，请问具体遇到什么问题？",
+    "ask": null,
+    "reason": "",
+    "trace": [
+      "分流 → R5「其余（兜底）」→ bot",
+      "意图(local) → 未命中",
+      "兜底 → 未识别，转人工"
+    ],
+    "category": "该转未转",
+    "auto_category": "该转未转",
+    "auto_why": "",
+    "response_ms": 592
+  },
+  {
+    "id": "demo077",
+    "ts": "2026-12-05T16:36:31",
+    "session": "demo-1205-04",
+    "source": "demo",
+    "text": "等一周了到底什么时候到",
+    "route": "bot",
+    "rule": "R5",
+    "answer": "48 小时内发货哦。",
+    "ask": null,
+    "reason": "",
+    "trace": [
+      "意图(local) → F01「什么时候发货」"
+    ],
+    "category": "话术差",
+    "auto_category": "话术差",
+    "auto_why": "",
+    "response_ms": 689
+  },
+  {
+    "id": "demo078",
+    "ts": "2026-12-05T17:29:44",
+    "session": "demo-1205-05",
+    "source": "demo",
+    "text": "在吗",
+    "route": "human",
+    "rule": "R5",
+    "answer": null,
+    "ask": null,
+    "reason": "未能识别意图",
+    "trace": [
+      "意图(local) → 未命中",
+      "兜底 → 未识别，转人工"
+    ],
+    "category": "待标注",
+    "auto_category": "待标注",
+    "auto_why": "",
+    "response_ms": 786
+  },
+  {
+    "id": "demo079",
+    "ts": "2026-12-06T10:42:00",
+    "session": "demo-1206-01",
+    "source": "demo",
+    "text": "你们几点下班",
+    "route": "human",
+    "rule": "R5",
+    "answer": null,
+    "ask": null,
+    "reason": "未能识别意图",
+    "trace": [
+      "意图(local) → 未命中",
+      "兜底 → 未识别，转人工"
+    ],
+    "category": "待标注",
+    "auto_category": "待标注",
+    "auto_why": "",
+    "response_ms": 883
+  },
+  {
+    "id": "demo080",
+    "ts": "2026-12-06T11:29:13",
+    "session": "demo-1206-01",
+    "source": "demo",
+    "text": "谢谢",
+    "route": "human",
+    "rule": "R5",
+    "answer": null,
+    "ask": null,
+    "reason": "未能识别意图",
+    "trace": [
+      "意图(local) → 未命中",
+      "兜底 → 未识别，转人工"
+    ],
+    "category": "待标注",
+    "auto_category": "待标注",
+    "auto_why": "",
+    "response_ms": 980
+  },
+  {
+    "id": "demo081",
+    "ts": "2026-12-06T12:16:26",
+    "session": "demo-1206-02",
+    "source": "demo",
+    "text": "什么时候发货",
+    "route": "bot",
+    "rule": "R5",
+    "answer": "我们会在 48 小时内发货（预售款按详情页标注时间为准）。超时未发您随时找我，我帮您处理，我们优先为您处理。",
+    "ask": null,
+    "reason": "",
+    "trace": [
+      "分流 → R5「其余（兜底）」→ bot",
+      "意图(local) → F01「什么时候发货」"
+    ],
+    "category": "正常",
+    "auto_category": "正常",
+    "auto_why": "",
+    "response_ms": 1077
+  },
+  {
+    "id": "demo082",
+    "ts": "2026-12-06T13:03:39",
+    "session": "demo-1206-02",
+    "source": "demo",
+    "text": "今天能发吗",
+    "route": "bot",
+    "rule": "R5",
+    "answer": "已为您确认：仓库会在 48 小时内发出，预售款以详情页时间为准。若超时未发，随时找我帮您加急。",
+    "ask": null,
+    "reason": "",
+    "trace": [
+      "分流 → R5「其余（兜底）」→ bot",
+      "意图(local) → F01「什么时候发货」"
+    ],
+    "category": "正常",
+    "auto_category": "正常",
+    "auto_why": "",
+    "response_ms": 1174
+  },
+  {
+    "id": "demo083",
+    "ts": "2026-12-06T13:50:52",
+    "session": "demo-1206-03",
+    "source": "demo",
+    "text": "物流三天没更新了",
+    "route": "bot",
+    "rule": "R5",
+    "answer": "物流信息更新可能有延迟，通常 24 小时内会更新。如超过 48 小时无变化，您随时找我，我帮您处理，我们帮您催件核查。",
+    "ask": null,
+    "reason": "",
+    "trace": [
+      "分流 → R5「其余（兜底）」→ bot",
+      "意图(local) → F02「物流没有更新」"
+    ],
+    "category": "正常",
+    "auto_category": "正常",
+    "auto_why": "",
+    "response_ms": 1271
+  },
+  {
+    "id": "demo084",
+    "ts": "2026-12-06T14:37:05",
+    "session": "demo-1206-03",
+    "source": "demo",
+    "text": "包邮吗",
+    "route": "bot",
+    "rule": "R5",
+    "answer": "满 99 元包邮，未满 99 元收取 8 元运费；偏远地区以页面显示为准。",
+    "ask": null,
+    "reason": "",
+    "trace": [
+      "分流 → R5「其余（兜底）」→ bot",
+      "意图(local) → F04「包邮吗」"
+    ],
+    "category": "正常",
+    "auto_category": "正常",
+    "auto_why": "",
+    "response_ms": 468
+  },
+  {
+    "id": "demo085",
+    "ts": "2026-12-06T15:24:18",
+    "session": "demo-1206-04",
+    "source": "demo",
+    "text": "能开发票吗",
+    "route": "bot",
+    "rule": "R5",
+    "answer": "支持开具电子普通发票；如需增值税专用发票，麻烦您提供公司名称、税号与开户信息，1-3 个工作日开具。",
+    "ask": null,
+    "reason": "",
+    "trace": [
+      "分流 → R5「其余（兜底）」→ bot",
+      "意图(local) → F07「能开发票吗」"
+    ],
+    "category": "正常",
+    "auto_category": "正常",
+    "auto_why": "",
+    "response_ms": 565
+  },
+  {
+    "id": "demo086",
+    "ts": "2026-12-06T16:11:31",
+    "session": "demo-1206-04",
+    "source": "demo",
+    "text": "175 穿什么码",
+    "route": "bot",
+    "rule": "R5",
+    "answer": "麻烦您提供身高体重，我们帮您推荐尺码；也可参考详情页尺码表，介于两个码之间建议选大一码。",
+    "ask": null,
+    "reason": "",
+    "trace": [
+      "分流 → R5「其余（兜底）」→ bot",
+      "意图(local) → F09「尺码怎么选」"
+    ],
+    "category": "正常",
+    "auto_category": "正常",
+    "auto_why": "",
+    "response_ms": 662
+  },
+  {
+    "id": "demo087",
+    "ts": "2026-12-06T16:58:44",
+    "session": "demo-1206-05",
+    "source": "demo",
+    "text": "能便宜点吗",
+    "route": "bot",
+    "rule": "R5",
+    "answer": "您好～这款我帮您介绍一下～当前可参与店铺满 300 减 50 活动，凑单更划算；价格我帮您按商品页当前活动算，尽量帮您搭配到最划算的组合～",
+    "ask": null,
+    "reason": "",
+    "trace": [
+      "分流 → R5「其余（兜底）」→ bot",
+      "意图(local) → F10「能便宜点吗」"
+    ],
+    "category": "正常",
+    "auto_category": "正常",
+    "auto_why": "",
+    "response_ms": 759
+  },
+  {
+    "id": "demo088",
+    "ts": "2026-12-06T09:45:57",
+    "session": "demo-1206-05",
+    "source": "demo",
+    "text": "保温杯能保多久",
+    "route": "bot",
+    "rule": "R5",
+    "answer": "这款的参数是：6 小时。",
+    "ask": null,
+    "reason": "",
+    "trace": [
+      "分流 → R5「其余（兜底）」→ bot",
+      "知识 → 商品属性「保温时长 = 6 小时」"
+    ],
+    "category": "正常",
+    "auto_category": "正常",
+    "auto_why": "",
+    "response_ms": 856
+  },
+  {
+    "id": "demo089",
+    "ts": "2026-12-06T10:32:10",
+    "session": "demo-1206-06",
+    "source": "demo",
+    "text": "有粉色吗",
+    "route": "bot",
+    "rule": "R5",
+    "answer": "这款的参数是：粉色、蓝色。",
+    "ask": null,
+    "reason": "",
+    "trace": [
+      "分流 → R5「其余（兜底）」→ bot",
+      "知识 → 商品属性值「粉色、蓝色」← 颜色"
+    ],
+    "category": "正常",
+    "auto_category": "正常",
+    "auto_why": "",
+    "response_ms": 953
+  },
+  {
+    "id": "demo090",
+    "ts": "2026-12-06T11:19:23",
+    "session": "demo-1206-06",
+    "source": "demo",
+    "text": "是 316 不锈钢吗",
+    "route": "bot",
+    "rule": "R5",
+    "answer": "这款的参数是：316 不锈钢。",
+    "ask": null,
+    "reason": "",
+    "trace": [
+      "分流 → R5「其余（兜底）」→ bot",
+      "知识 → 商品属性值「316 不锈钢」← 材质"
+    ],
+    "category": "正常",
+    "auto_category": "正常",
+    "auto_why": "",
+    "response_ms": 1050
+  },
+  {
+    "id": "demo091",
+    "ts": "2026-12-06T12:06:36",
+    "session": "demo-1206-07",
+    "source": "demo",
+    "text": "退款多久到账",
+    "route": "bot",
+    "rule": "R5",
+    "answer": "退款审核通过后 1-3 个工作日原路退回，具体到账时间以支付渠道为准。",
+    "ask": null,
+    "reason": "",
+    "trace": [
+      "分流 → R5「其余（兜底）」→ bot",
+      "意图(local) → F06「退款多久到账」"
+    ],
+    "category": "正常",
+    "auto_category": "正常",
+    "auto_why": "",
+    "response_ms": 1147
+  }
+]

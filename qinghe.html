@@ -1,434 +1,305 @@
 <!doctype html>
-<html lang="zh-CN" data-theme="light">
+<html lang="zh-CN">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
 <meta name="color-scheme" content="light dark">
-<meta name="theme-color" content="#f4f6fb">
-<title>青禾智服 · 抖音电商 AI 客服工作台</title>
-<meta name="description" content="青禾智服：把分流、FAQ、多轮槽位、售后规则、转人工、日志归因、评估与周报串成一条可点击的客服 AI 链路。">
-<meta property="og:title" content="青禾智服 · 抖音电商 AI 客服工作台">
-<meta property="og:description" content="标准问题留给 AI，资金、承诺、异常问题带上下文转人工。">
-<meta property="og:image" content="assets/qinghe/scene-aftersale.png">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230A84FF'/%3E%3Ctext x='32' y='44' font-size='34' font-family='Arial' font-weight='700' text-anchor='middle' fill='white'%3E%E9%9D%92%3C/text%3E%3C/svg%3E">
-<link rel="stylesheet" href="assets/site.css">
-<link rel="stylesheet" href="assets/qinghe.css">
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="#f2f2f7">
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#000000">
+<title>青禾智服 · AI 客服工作台</title>
+<meta name="description" content="抖音电商客服 AI 演示：分流、意图、知识、多轮槽位、转人工与周报。">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230A84FF'/%3E%3Cpath d='M20 40c6-14 18-20 26-20-2 10-8 22-22 24' fill='none' stroke='white' stroke-width='4' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="assets/workbench/app.css">
+<style>
+.sidebar-extra{display:grid;gap:6px;margin:10px 12px 0}
+.sidebar-extra a{display:flex;align-items:center;justify-content:space-between;min-height:38px;padding:0 11px;border-radius:11px;border:1px solid var(--separator);background:var(--surface-2);color:var(--label-2);font-size:12px;font-weight:600;text-decoration:none;transition:background .18s ease,color .18s ease}
+.sidebar-extra a:hover{background:var(--surface);color:var(--label)}
+.sidebar-extra a span{font-size:10px;color:var(--label-3)}
+.top-link{display:inline-flex;align-items:center;min-height:30px;padding:0 10px;border-radius:8px;border:1px solid var(--separator);background:var(--surface);color:var(--label-2);font-size:11px;font-weight:600;text-decoration:none}
+.top-link:hover{background:var(--surface-2);color:var(--label)}
+@media(max-width:900px){.sidebar-extra{display:none}}
+</style>
 </head>
 <body>
-<header class="nav">
-  <div class="wrap nav-inner">
-    <a class="brand" href="index.html" aria-label="返回作品集">
-      <span class="brand-mark">R</span>
-      <span>Rsaaaa9<small>AI PRODUCT PORTFOLIO</small></span>
-    </a>
-    <nav class="nav-links" aria-label="主导航">
-      <a href="index.html#work">项目</a>
-      <a href="qinghe.html" aria-current="page">青禾智服</a>
-      <a href="https://rsaaaa9.github.io/twins-ai/" target="_blank" rel="noreferrer">Twins</a>
-      <a href="pleadly.html">Pleadly</a>
-      <a href="https://github.com/Rsaaaa9/douyin-ai-customer-service" target="_blank" rel="noreferrer">GitHub</a>
-    </nav>
-    <div class="nav-actions">
-      <button class="icon-btn" id="themeBtn" type="button" aria-label="切换深色/浅色">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M18.7 5.3l-1.4 1.4M6.7 17.3l-1.4 1.4"/></svg>
-      </button>
-      <a class="icon-btn menu-btn" href="index.html" aria-label="返回首页">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M19 12H5M11 18l-6-6 6-6"/></svg>
-      </a>
-    </div>
-  </div>
-</header>
+<div class="ambient" aria-hidden="true">
+  <span class="ambient-a"></span><span class="ambient-b"></span><span class="ambient-c"></span>
+</div>
 
-<main>
-  <section class="q-hero wrap">
-    <span class="eyebrow"><i></i>Case study · Customer service AI</span>
-    <h1>青禾智服，<br>把客服 AI 做成一条可解释的链路。</h1>
-    <p class="lead">标准问题留给 AI，资金、承诺、异常问题带上下文转人工。这里是一个静态交互演示：回复来自预置规则，完整版是本地 Python 引擎（5 个页面、1200 条评估用例）。</p>
-    <div class="q-meta">
-      <span class="tag tag-blue">规则引擎</span>
-      <span class="tag tag-green">1200/1200</span>
-      <span class="tag">200 FAQ</span>
-      <span class="tag">7 SKU</span>
-      <span class="tag">零依赖</span>
-    </div>
-    <div class="q-metrics">
-      <div class="q-metric"><b>1200/1200</b><span>六类评估用例</span></div>
-      <div class="q-metric"><b>200</b><span>FAQ</span></div>
-      <div class="q-metric"><b>7</b><span>SKU</span></div>
-      <div class="q-metric"><b>5</b><span>工作台页面</span></div>
-    </div>
-  </section>
-
-  <section class="wrap" aria-label="青禾静态交互演示">
-    <div class="demo-shell">
-      <div class="chat-panel">
-        <div class="chat-head">
-          <div class="chat-avatar">禾</div>
-          <div><b>小禾 · 智能客服</b><span>静态演示 · 回复来自预置规则</span></div>
-          <span class="live"><i></i>演示在线</span>
-        </div>
-        <div class="chat-log" id="chatLog" aria-live="polite"></div>
-        <div class="quick-row" id="quickRow"></div>
-        <form class="chat-form" id="chatForm">
-          <input id="chatInput" type="text" placeholder="试试：我的快递到哪了 / 到了吗 / 在哪" autocomplete="off" aria-label="输入问题">
-          <button type="submit" aria-label="发送">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
-          </button>
-        </form>
+<div class="app-shell" id="appShell">
+  <aside class="sidebar">
+    <div class="brand">
+      <div class="logo" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none"><path d="M5 16c2.8-6.2 8-9.3 14-9.3-.8 4.7-3.6 10.4-10.6 11.2" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/><path d="M8 18c1.2-3.6 3.5-6.3 7-8" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg>
       </div>
+      <div class="brand-text">
+        <h1>青禾智服</h1>
+        <p>AI SERVICE STUDIO</p>
+      </div>
+    </div>
 
-      <aside class="why-panel" aria-label="回答解释">
-        <div class="why-title"><h3>为什么这么答</h3><span>STATIC TRACE</span></div>
-        <div class="why-block">
-          <h4>场景 / 路由</h4>
-          <div class="why-scene"><span class="scene" id="whyScene">通用</span><b id="whySceneLabel">按知识库回答</b></div>
-          <div class="why-rule" id="whyRule">R5 · bot</div>
+    <button class="store-card" type="button" id="storeCard">
+      <span class="store-avatar">青</span>
+      <span class="store-copy">
+        <b>青禾生活馆</b>
+        <small>演示店铺 · 抖音电商</small>
+      </span>
+      <span class="store-live"><i></i>在线</span>
+    </button>
+
+    <nav class="nav" aria-label="主导航">
+      <button type="button" data-nav="chat" class="active">
+        <span class="nav-icon" data-icon="chat"></span><span>对话</span><span class="nav-badge" id="navChatBadge">AI</span>
+      </button>
+      <button type="button" data-nav="logs">
+        <span class="nav-icon" data-icon="logs"></span><span>会话日志</span><span class="nav-count" id="navLogCount"></span>
+      </button>
+      <button type="button" data-nav="eval">
+        <span class="nav-icon" data-icon="eval"></span><span>效果评估</span>
+      </button>
+      <button type="button" data-nav="report">
+        <span class="nav-icon" data-icon="report"></span><span>数据周报</span>
+      </button>
+      <button type="button" data-nav="kb">
+        <span class="nav-icon" data-icon="book"></span><span>知识库</span>
+      </button>
+    </nav>
+
+    <div class="sidebar-extra">
+      <a href="index.html">作品集首页 <span>↗</span></a>
+      <a href="qinghe-about.html">项目介绍 · 案例 <span>→</span></a>
+    </div>
+
+    <div class="sidebar-note">
+      <div class="note-icon" data-icon="sparkles"></div>
+      <div>
+        <b>演示模式</b>
+        <p>本地规则引擎 · 零依赖 · 可离线运行</p>
+      </div>
+    </div>
+
+    <div class="sidebar-footer">
+      <div class="theme-seg" role="group" aria-label="外观">
+        <button type="button" data-theme-opt="auto" title="跟随系统" aria-label="跟随系统外观"><span data-icon="monitor"></span></button>
+        <button type="button" data-theme-opt="light" title="浅色" aria-label="浅色外观"><span data-icon="sun"></span></button>
+        <button type="button" data-theme-opt="dark" title="深色" aria-label="深色外观"><span data-icon="moon"></span></button>
+      </div>
+      <div class="user-chip">
+        <span class="user-avatar">训</span>
+        <span><b>训练师工作台</b><small>本地演示环境</small></span>
+      </div>
+    </div>
+  </aside>
+
+  <main class="main">
+    <header class="topbar">
+      <div class="topbar-title">
+        <h2 id="topTitle">对话</h2>
+        <p id="topSubtitle">分流 · 意图 · 知识 · 多轮 · 兜底</p>
+      </div>
+      <div class="topbar-actions" id="topActions"></div>
+    </header>
+
+    <div class="page-wrap" id="pageWrap">
+      <!-- 对话 -->
+      <section class="page page-chat" data-page-view="chat" aria-label="对话">
+        <div class="chat-layout">
+          <div class="chat-panel">
+            <header class="chat-head">
+              <div class="bot-avatar">
+                <span>禾</span><i class="online-dot"></i>
+              </div>
+              <div class="chat-ident">
+                <b>小禾 · 智能客服</b>
+                <span><i></i>在线 · 平均 1.2 秒响应</span>
+              </div>
+              <div class="chat-head-actions">
+                <button class="icon-btn" type="button" id="scenarioBtn" aria-label="调整演示场景" title="调整场景">
+                  <span data-icon="sliders"></span>
+                </button>
+                <button class="icon-btn" type="button" id="resetChatBtn" aria-label="新会话" title="新会话">
+                  <span data-icon="refresh"></span>
+                </button>
+              </div>
+            </header>
+
+            <div class="chat-scroll" id="chatScroll">
+              <div class="chat-intro" id="chatIntro">
+                <div class="intro-orb"><span data-icon="leaf"></span></div>
+                <h3>您好，我是小禾～</h3>
+                <p>请问需要什么帮助？查物流、开发票、退换货，或者直接转人工，都可以。</p>
+                <div class="starter-grid" id="starterGrid"></div>
+                <div class="intro-foot"><span data-icon="shield"></span>涉及退款与赔偿会自动转人工</div>
+              </div>
+              <div class="messages" id="messages" aria-live="polite"></div>
+            </div>
+
+            <div class="composer-wrap">
+              <div class="quick-row" id="quickRow"></div>
+              <form class="composer" id="chatForm">
+                <button class="composer-plus" type="button" id="plusBtn" aria-label="更多">
+                  <span data-icon="plus"></span>
+                </button>
+                <input id="chatInput" type="text" placeholder="请问有什么可以帮您？" autocomplete="off"
+                       enterkeyhint="send" aria-label="输入问题">
+                <button class="send-btn" type="submit" aria-label="发送">
+                  <span data-icon="arrowUp"></span>
+                </button>
+              </form>
+              <div class="composer-note">AI 生成内容仅供参考 · 转人工会同步上下文</div>
+            </div>
+          </div>
+
+          <aside class="context-rail" aria-label="当前场景">
+            <div class="rail-card scenario-card" id="scenarioCard"></div>
+            <div class="rail-card route-card" id="routeCard"></div>
+            <div class="rail-card tip-card">
+              <div class="tip-head"><span data-icon="sparkles"></span><b>演示提示</b></div>
+              <ul>
+                <li>点「调整场景」切换订单状态、签收天数、48h 重复进线。</li>
+                <li>每条回复下的「思考过程」展示分流、意图、知识与规则。</li>
+                <li>说「我的快递到哪了」体验订单号多轮槽位。</li>
+              </ul>
+            </div>
+          </aside>
         </div>
-        <div class="why-block">
-          <h4>思考过程</h4>
-          <div class="trace" id="whyTrace"><div>还没有提问，先试试左边的快捷问题。</div></div>
+      </section>
+
+      <!-- 会话日志 -->
+      <section class="page page-logs" data-page-view="logs" hidden aria-label="会话日志">
+        <div class="page-head">
+          <div>
+            <h3>会话日志</h3>
+            <p>分层抽样、五类归因，每条都能看到机器人为什么这么答。</p>
+          </div>
+          <button class="btn btn-ghost" type="button" id="refreshLogs"><span data-icon="refresh"></span>刷新</button>
         </div>
-        <div class="why-block">
-          <h4>已知信息（系统带入）</h4>
-          <div class="known" id="whyKnown"><div><span>当前订单</span><b>未提供</b></div><div><span>购物车金额</span><b>¥260</b></div></div>
+        <div class="stat-strip" id="logStats"></div>
+        <div class="toolbar">
+          <div class="segmented" id="logFilters" role="tablist">
+            <button type="button" class="active" data-filter="all">全部</button>
+            <button type="button" data-filter="unlabeled">待标注</button>
+            <button type="button" data-filter="human">转人工</button>
+            <button type="button" data-filter="resolved">已解决</button>
+          </div>
+          <label class="search-box">
+            <span data-icon="search"></span>
+            <input id="logSearch" type="search" placeholder="搜索问题、原因、答案" aria-label="搜索日志">
+          </label>
         </div>
-        <p class="why-note">这是静态演示，不会调用后端或大模型。完整版是本地 Python 规则引擎，带日志、评估、周报和知识库 5 个页面；源码在 GitHub。</p>
-      </aside>
+        <div class="list-stack" id="logList"></div>
+      </section>
+
+      <!-- 评估 -->
+      <section class="page page-eval" data-page-view="eval" hidden aria-label="效果评估">
+        <div class="page-head">
+          <div>
+            <h3>效果评估</h3>
+            <p>正常 / 边界 / 对抗 / 多轮 / 知识 / 长难句，六类用例每次改动都回归。</p>
+          </div>
+          <button class="btn btn-primary" type="button" id="runEvalBtn"><span data-icon="play"></span>重新运行</button>
+        </div>
+        <div class="eval-hero card">
+          <div class="ring" id="evalRing" style="--p:0"><div class="ring-inner"><b id="evalPass">—</b><span id="evalRate">尚未运行</span></div></div>
+          <div class="eval-summary">
+            <div class="eyebrow">本地规则引擎</div>
+            <h4 id="evalTitle">正在读取评估结果…</h4>
+            <p id="evalDesc">评估会把失败用例自动写入会话日志，进入「待标注」队列。</p>
+            <div class="eval-facts" id="evalFacts"></div>
+          </div>
+        </div>
+        <div class="eval-cats" id="evalCats"></div>
+        <div class="toolbar">
+          <div class="segmented" id="evalFilters">
+            <button type="button" class="active" data-filter="all">全部用例</button>
+            <button type="button" data-filter="fail">只看失败</button>
+          </div>
+          <span class="toolbar-note" id="evalNote"></span>
+        </div>
+        <div class="list-stack eval-list" id="evalList"></div>
+      </section>
+
+      <!-- 周报 -->
+      <section class="page page-report" data-page-view="report" hidden aria-label="数据周报">
+        <div class="page-head">
+          <div>
+            <h3>数据周报</h3>
+            <p>量、质、体验、钱四个维度一起看，指标是报警器，归因回到日志。</p>
+          </div>
+          <span class="demo-badge"><i></i>含演示数据</span>
+        </div>
+        <div class="metric-grid" id="metricGrid"></div>
+        <div class="report-grid">
+          <div class="card chart-card">
+            <div class="card-head"><h4>近 7 日咨询量</h4><span id="trendTotal" class="muted"></span></div>
+            <div id="trendChart" class="trend-chart"></div>
+          </div>
+          <div class="card narrative-card">
+            <div class="card-head"><h4>本周结论</h4><span class="tag tag-blue">结论先行</span></div>
+            <div id="narrative"></div>
+          </div>
+        </div>
+        <div class="report-grid">
+          <div class="card">
+            <div class="card-head"><h4>badcase 归因</h4><span class="muted">五类归因</span></div>
+            <div id="attrBars" class="bars"></div>
+          </div>
+          <div class="card">
+            <div class="card-head"><h4>转人工原因 Top 5</h4><span class="muted">对话口径</span></div>
+            <div id="reasonBars" class="bars"></div>
+          </div>
+        </div>
+        <div class="card eval-report-card">
+          <div class="card-head"><h4>评估分类通过率</h4><span class="muted" id="reportEvalNote"></span></div>
+          <div class="eval-cats" id="reportEvalCats"></div>
+        </div>
+        <div class="card action-card">
+          <div class="card-head"><h4>下周动作</h4><span class="muted">带验收标准</span></div>
+          <div id="nextActions" class="action-list"></div>
+        </div>
+      </section>
+
+      <!-- 知识库 -->
+      <section class="page page-kb" data-page-view="kb" hidden aria-label="知识库">
+        <div class="page-head">
+          <div>
+            <h3>知识库</h3>
+            <p>政策进 FAQ、商品进属性、流程进售后方案、风险进分流规则。</p>
+          </div>
+          <span class="demo-badge"><i></i>可离线演示</span>
+        </div>
+        <div class="segmented kb-tabs" id="kbTabs" role="tablist">
+          <button type="button" class="active" data-tab="faq">FAQ</button>
+          <button type="button" data-tab="products">商品知识</button>
+          <button type="button" data-tab="flows">售后流程</button>
+          <button type="button" data-tab="policy">分流与兜底</button>
+        </div>
+        <div id="kbContent"></div>
+      </section>
     </div>
-  </section>
+  </main>
 
-  <section class="section wrap">
-    <div class="section-head">
-      <div><div class="kicker">The problem</div><h2>客服 AI 难的不是「会聊」，是「知道什么时候不该聊」。</h2></div>
-      <p>同一个「我的东西呢」，可能是没收到、签收没拿到、少件、空包、破损或错发；同一个「到了吗」，可能是物流，也可能是退款到账。</p>
-    </div>
-    <div class="case-grid">
-      <div class="case-card"><div class="kicker">问题</div><h3>政策不能由模型自由生成</h3><p>退款、赔付、补发、改价一旦说错，就是资金和口碑风险。FAQ 必须固定答案 + 时效，模型只做归纳和兜底。</p></div>
-      <div class="case-card"><div class="kicker">思路</div><h3>风险优先，命中即止</h3><p>售后中/退款中 → 48h 重复进线 → 夜间 → 高客单 → 兜底。先按答错的代价排序，而不是按问题类型排序。</p></div>
-      <div class="case-card"><div class="kicker">结果</div><h3>AI 接住，人工决策</h3><p>物流/FAQ/政策问题 AI 直接答；少件、破损、超期、投诉只收证和转人工，并带订单、商品、签收天数、触发原因。</p></div>
-    </div>
-  </section>
+  <nav class="tabbar" aria-label="底部导航">
+    <button type="button" data-nav="chat" class="active"><span data-icon="chat"></span><b>对话</b></button>
+    <button type="button" data-nav="logs"><span data-icon="logs"></span><b>日志</b></button>
+    <button type="button" data-nav="eval"><span data-icon="eval"></span><b>评估</b></button>
+    <button type="button" data-nav="report"><span data-icon="report"></span><b>周报</b></button>
+    <button type="button" data-nav="kb"><span data-icon="book"></span><b>知识</b></button>
+  </nav>
+</div>
 
-  <section class="section wrap">
-    <div class="section-head">
-      <div><div class="kicker">Iterations</div><h2>几轮真正改变行为的优化</h2></div>
-      <p>不是加更多规则，而是每次让「答错的地方」变少，让「为什么这么答」更清楚。</p>
-    </div>
-    <div class="timeline">
-      <div class="tl-item"><b>V2</b><div><h3>WISMO 先澄清再分支</h3><p>「我的东西呢」先查订单状态；已签收才用 4 个选项澄清；少件/空包/破损只收证转人工，不承诺赔付。</p></div></div>
-      <div class="tl-item"><b>V3</b><div><h3>FAQ 200 / 用例 1200</h3><p>新增 200 条长难句，专门压测 R1–R5 的优先级冲突；六类评估从「能跑」变成「改一处不会坏另一处」。</p></div></div>
-      <div class="tl-item"><b>V4</b><div><h3>场景口吻</h3><p>售前热情、售后先共情再陈述政策、投诉先接情绪、催发货给确定时间、闲聊留记忆点；只改表达，不改路由。</p></div></div>
-      <div class="tl-item"><b>V5</b><div><h3>订单与歧义</h3><p>单发订单号/「到哪了/在哪」直接返回商品、价格、物流；未知订单先道歉核对；「到了吗/在哪」先澄清，连续两次不明确转人工。</p></div></div>
-      <div class="tl-item"><b>V6</b><div><h3>转化从「自动推荐」改成「克制推荐」</h3><p>去掉每条回复的自动搭配；只在用户主动问、缺货、接近满减时推荐相关商品；投诉场景不推销。</p></div></div>
-    </div>
-  </section>
+<div class="sheet-scrim" id="sheetScrim" hidden></div>
+<div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="sheetTitle" tabindex="-1" hidden>
+  <div class="sheet-grabber"></div>
+  <header class="sheet-head">
+    <h3 id="sheetTitle">详情</h3>
+    <button class="icon-btn" type="button" id="sheetClose" aria-label="关闭"><span data-icon="close"></span></button>
+  </header>
+  <div class="sheet-body" id="sheetBody"></div>
+</div>
 
-  <section class="section wrap">
-    <div class="section-head">
-      <div><div class="kicker">The workbench</div><h2>五个页面，互相印证</h2></div>
-      <p>对话产生日志，日志做归因，评估做回归，周报给结论，知识库解释答案从哪里来。</p>
-    </div>
-    <div class="gallery">
-      <figure><img src="assets/qinghe/scenes.png" alt="五个场景的对话" loading="lazy"><figcaption>场景风格：售前 / 售后 / 投诉 / 催发货 / 闲聊</figcaption></figure>
-      <figure><img src="assets/qinghe/eval.png" alt="1200 条评估用例" loading="lazy"><figcaption>效果评估：1200/1200，六类通过率</figcaption></figure>
-      <figure><img src="assets/qinghe/log-context.png" alt="日志详情" loading="lazy"><figcaption>日志：用户原话与系统信息分层</figcaption></figure>
-      <figure><img src="assets/qinghe/bundle.png" alt="搭配推荐" loading="lazy"><figcaption>克制转化：用户主动问搭配时给商品卡</figcaption></figure>
-      <figure><img src="assets/qinghe/wismo.png" alt="WISMO 澄清" loading="lazy"><figcaption>WISMO：已签收才用 4 个选项澄清</figcaption></figure>
-      <figure><img src="assets/qinghe/kb.png" alt="知识库" loading="lazy"><figcaption>知识库：200 FAQ / 商品 / 售后流程 / 分流规则</figcaption></figure>
-    </div>
-  </section>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-  <section class="section wrap">
-    <div class="note">完整版是本地 Python 引擎：<span class="mono">python web.py</span> → 对话、日志、评估、周报、知识库。这个页面只是把关键链路做成可分享的静态演示，方便你在任何设备上打开。</div>
-  </section>
-</main>
-
-<footer class="footer">
-  <div class="wrap footer-inner">
-    <span>© <span id="year">2026</span> Rsaaaa9 · 青禾智服案例</span>
-    <div class="footer-links">
-      <a href="index.html">返回作品集</a>
-      <a href="https://github.com/Rsaaaa9/douyin-ai-customer-service" target="_blank" rel="noreferrer">源码</a>
-      <a href="https://rsaaaa9.github.io/twins-ai/" target="_blank" rel="noreferrer">Twins</a>
-    </div>
-  </div>
-</footer>
-
-<script>
-(function () {
-  "use strict";
-  var root = document.documentElement;
-  try {
-    var saved = localStorage.getItem("rs_theme");
-    var prefersDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
-    root.setAttribute("data-theme", saved || (prefersDark ? "dark" : "light"));
-    var btn = document.getElementById("themeBtn");
-    if (btn) btn.addEventListener("click", function () {
-      var next = root.getAttribute("data-theme") === "dark" ? "light" : "dark";
-      root.setAttribute("data-theme", next);
-      try { localStorage.setItem("rs_theme", next); } catch (e) {}
-    });
-    document.getElementById("year").textContent = String(new Date().getFullYear());
-  } catch (e) {}
-
-  var log = document.getElementById("chatLog");
-  var quickRow = document.getElementById("quickRow");
-  var form = document.getElementById("chatForm");
-  var input = document.getElementById("chatInput");
-  var whyScene = document.getElementById("whyScene");
-  var whySceneLabel = document.getElementById("whySceneLabel");
-  var whyRule = document.getElementById("whyRule");
-  var whyTrace = document.getElementById("whyTrace");
-  var whyKnown = document.getElementById("whyKnown");
-
-  var SCENES = {
-    presale: { label: "售前咨询", note: "热情、主动推荐、给选项", cls: "presale" },
-    aftersale: { label: "售后处理", note: "先共情、克制、只陈述政策", cls: "aftersale" },
-    complaint: { label: "投诉安抚", note: "共情、先接情绪再讲流程", cls: "complaint" },
-    shipping: { label: "催发货", note: "简洁、给确定时间", cls: "shipping" },
-    smalltalk: { label: "闲聊 / 挽回", note: "轻松、有记忆点", cls: "smalltalk" },
-    general: { label: "通用", note: "按知识库回答", cls: "" }
-  };
-  var DEFAULT_QUICK = ["我的快递到哪了", "我的东西呢", "我要换货", "能便宜点吗", "看看搭配", "到了吗", "在哪", "没货了怎么办", "还差多少能满减"];
-  var state = { pending: null, order: null, days: null, exchange: false, amount: 260, sku: "P1" };
-
-  var ORDERS = {
-    "DY20261206001": { no: "DY20261206001", item: "儿童保温杯 · 蓝色", amount: 129, status: "已发货", logistics: "包裹已到达【深圳转运中心】（12-06 09:20）", eta: "预计明日 18:00 前送达" },
-    "DY20261201008": { no: "DY20261201008", item: "纯棉 T 恤 · 米白 L", amount: 89, status: "已签收", days: 2, logistics: "已签收，签收人：本人（12-04 14:08）", eta: "已签收" },
-    "DY20261203007": { no: "DY20261203007", item: "儿童保温杯 · 绿色", amount: 129, status: "已签收", days: 2, logistics: "已签收，签收人：本人（12-04 16:20）", eta: "已签收" }
-  };
-
-  function esc(s) {
-    return String(s).replace(/[&<>"']/g, function (c) {
-      return ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c];
-    });
-  }
-  function sceneOf(key) { return SCENES[key] || SCENES.general; }
-
-  function addMsg(role, html, res) {
-    var wrap = document.createElement("div");
-    wrap.className = "msg " + role;
-    wrap.innerHTML = '<div class="avatar">' + (role === "user" ? "我" : "禾") + '</div><div class="bubble-wrap"><div class="bubble">' + html + "</div>" + (res ? '<div class="msg-meta"><span class="scene ' + sceneOf(res.scene).cls + '">' + sceneOf(res.scene).label + "</span><span>" + esc(res.rule || "R5") + " · " + (res.route === "human" ? "转人工" : "bot") + "</span></div>" : "") + "</div>";
-    log.appendChild(wrap);
-    log.scrollTop = log.scrollHeight;
-  }
-
-  function cardHTML(cards) {
-    if (!cards || !cards.length) return "";
-    return cards.map(function (c) {
-      if (c.type === "order") {
-        var o = c.order;
-        return '<div class="msg-card order-card"><div class="order-top"><b>' + esc(o.no) + '</b><span>' + esc(o.status) + '</span></div><div class="order-item">' + esc(o.item) + ' · ¥' + esc(o.amount) + '</div><div class="order-line">' + esc(o.logistics) + '<br>' + esc(o.eta) + '</div></div>';
-      }
-      if (c.type === "product") {
-        var p = c.product;
-        return '<div class="msg-card product-card"><div class="product-icon">' + esc(p.initial || "配") + '</div><div><b>' + esc(p.name) + '</b><small>' + esc(p.tagline) + '</small></div><div class="product-price">¥' + esc(p.price) + '</div></div>';
-      }
-      if (c.type === "handoff") {
-        return '<div class="msg-card handoff-card"><b>已转接人工 · 林晓</b><p>' + esc(c.reason) + '<br>订单、商品、触发原因会一起带过去，用户不用复述。</p></div>';
-      }
-      if (c.type === "aftersale") {
-        return '<div class="msg-card aftersale-card"><b>' + esc(c.title) + '</b><p>' + esc(c.note) + '</p><button type="button">' + esc(c.action) + '</button></div>';
-      }
-      return "";
-    }).join("");
-  }
-
-  function reply(text) {
-    var t = text.trim();
-    var lower = t.toLowerCase();
-    var res = { scene: "general", rule: "R5", route: "bot", trace: [], cards: [], quick: DEFAULT_QUICK };
-
-    function out(text, scene, rule, trace, cards, quick) {
-      res.answer = text; res.scene = scene || "general"; res.rule = rule || "R5";
-      res.trace = trace || []; res.cards = cards || []; res.quick = quick || DEFAULT_QUICK;
-      return res;
-    }
-    function orderOut(o, rule) {
-      state.order = o; state.pending = null; state.days = o.days || null;
-      var request = state.request; state.request = null;
-      if (request === "refund") {
-        return out("您好～已帮您查到订单 " + o.no + "（" + o.item + "，¥" + o.amount + "）的退款进度：当前没有进行中的退款申请。需要的话，我帮您在订单页发起申请～", "aftersale", "R5", ["订单 → " + o.no + "「" + o.status + "」", "退款 → 当前没有进行中申请", "可发起申请"], [{ type: "order", order: o }], ["我的东西呢", "我要退货", "转人工"]);
-      }
-      return out(`您好～已帮您查到订单 ${o.no}：
-商品：${o.item}（¥${o.amount}）
-状态：${o.status}
-最新物流：${o.logistics}。${o.eta}`, o.status === "已签收" && t.indexOf("退") >= 0 ? "aftersale" : "general", rule || "R5", ["分流 → R5「其余（兜底）」→ bot", "订单 → " + o.no + "「" + o.status + "」", "意图 → 订单查询"], [{ type: "order", order: o }], ["我的东西呢", "我要退货", "转人工"]);
-    }
-    function clarify(question, quick, trace) {
-      return out(question, "general", "R5", trace || ["分流 → R5「其余（兜底）」→ bot", "澄清 → 需求不明确", "连续两次仍不明确 → 转人工"], [], quick);
-    }
-
-    // pending order slot
-    if (state.pending === "order") {
-      var found = ORDERS[t.toUpperCase()];
-      if (found) {
-        state.order = found;
-        if (state.request === "wismo" && found.status === "已签收") {
-          state.pending = "issue";
-          state.request = null;
-          return out("您好～系统显示已签收，麻烦您看一下是①还没收到 ②显示签收没拿到 ③少件/空包 ④破损/错发？", "aftersale", "R5", ["订单 → " + found.no + "「已签收」", "WISMO → 已签收才澄清", "给出 4 个选项，避免开放式提问"], [], ["还没收到", "显示签收没拿到", "少件/空包", "破损/错发"]);
-        }
-        return orderOut(found, "R5");
-      }
-      state.pending = null;
-      return out("抱歉，没有查询到订单号 " + t + "，麻烦您核对一下是否复制完整；如果订单号没问题，我可以帮您转专员继续查～", "general", "R5", ["订单 → " + t + " 未查询到", "道歉 + 请用户核对", "连续两次查不到 → 转人工"], [], ["重新输入订单号", "转人工"]);
-    }
-
-    // pending days slot
-    if (state.pending === "days") {
-      var n = parseInt((t.match(/\d+/) || [])[0], 10);
-      state.pending = null;
-      if (!isNaN(n)) {
-        state.days = n;
-        if (n <= 7) {
-          if (state.exchange) {
-            return out("很抱歉给您添麻烦了，我先帮您确认一下：支持 7 天无理由换货，麻烦您在订单页选择「申请换货」，商品需不影响二次销售、吊牌完整；运费险已赠送～", "aftersale", "R5", ["分流 → R5「其余（兜底）」→ bot", "售后规则 → 签收 " + n + " 天 ≤ 7 → 支持换货", "场景风格 → 售后处理"], [{ type: "aftersale", title: "7 天无理由换货", action: "申请换货", note: "机器人只发起卡片，不直接退款" }], ["申请换货", "退货运费谁承担", "转人工"]);
-          }
-          return out("很抱歉给您添麻烦了，我先帮您确认一下：支持 7 天无理由退货，麻烦您在订单页点击「申请退货」，商品需不影响二次销售、吊牌完整；运费险已赠送～", "aftersale", "R5", ["分流 → R5「其余（兜底）」→ bot", "售后规则 → 签收 " + n + " 天 ≤ 7 → 支持", "场景风格 → 售后处理"], [{ type: "aftersale", title: "7 天无理由退货", action: "申请退货", note: "机器人只发起卡片，不直接退款" }], ["申请退货", "退货运费谁承担", "转人工"]);
-        }
-        return out("签收 " + n + " 天已经超过 7 天无理由时效，我先帮您转接售后专员核实，您不用重复描述～", "aftersale", "R5", ["售后规则 → 签收 " + n + " 天 > 7 → 超期", "转人工 → 售后专员核实", "场景风格 → 售后处理"], [{ type: "handoff", reason: "售后已超期，需人工核实" }], ["转人工", "退货流程"]);
-      }
-      state.pending = "days";
-      return out("请问您签收几天了？例如「3 天」或「8 天」，我帮您判断是否在时效内～", "aftersale", "R5", ["售后规则 → 缺少签收天数", "槽位 → 追问签收天数"], [], ["3 天", "8 天", "不知道", "转人工"]);
-    }
-
-    // pending issue slot
-    if (state.pending === "issue") {
-      state.pending = null;
-      if (/少件|空包|少了|缺件/.test(t)) {
-        return out("很抱歉给您添麻烦了，我帮您确认一下售后～麻烦您提供开箱视频或照片，我帮您核实补发或退款；如果是分包裹发货，第二件可能还在运输中。", "aftersale", "R5", ["包裹问题 → 少件/空包", "动作 → 收证、登记、转人工", "不承诺补发/赔付"], [{ type: "handoff", reason: "少件/空包需人工核实补发" }], ["转人工", "我要退货"]);
-      }
-      if (/破损|裂|压坏|错发|颜色不对/.test(t)) {
-        return out("很抱歉给您添麻烦了，我帮您确认一下售后～麻烦您提供问题照片或视频，我帮您核实换货；如果是错发，我会一起登记。", "aftersale", "R5", ["包裹问题 → 破损/错发", "动作 → 收证、登记、转人工", "不承诺补发/赔付"], [{ type: "handoff", reason: "破损/错发需人工核实换货" }], ["转人工", "我要退货"]);
-      }
-      return out("显示签收但没收到的话，麻烦您先确认家人、门卫或驿站是否代收；如果都没有，我帮您向快递发起核查。", "aftersale", "R5", ["包裹问题 → 显示签收没拿到", "动作 → 核对代收点、快递核查", "转人工 → 快递核查"], [{ type: "handoff", reason: "显示签收但未收到，需快递核查" }], ["转人工", "我的快递到哪了"]);
-    }
-
-    // direct order number / order direction
-    var m = t.match(/(DY\d{8,}|\d{10,})/i);
-    if (m) {
-      var o = ORDERS[m[1].toUpperCase()];
-      if (o) return orderOut(o, "R5");
-      return out("抱歉，没有查询到订单号 " + m[1].toUpperCase() + "，麻烦您核对一下是否复制完整；如果订单号没问题，我可以帮您转专员继续查～", "general", "R5", ["订单 → " + m[1].toUpperCase() + " 未查询到", "道歉 + 请用户核对", "连续两次查不到 → 转人工"], [], ["重新输入订单号", "转人工"]);
-    }
-
-    if (/我的东西呢|我的快递呢|我的包裹呢|我的货呢/.test(t)) {
-      if (state.order) {
-        if (state.order.status === "已签收") {
-          state.pending = "issue";
-          return out("您好～系统显示已签收，麻烦您看一下是①还没收到 ②显示签收没拿到 ③少件/空包 ④破损/错发？", "aftersale", "R5", ["订单 → " + state.order.no + "「已签收」", "WISMO → 已签收才澄清", "给出 4 个选项，避免开放式提问"], [], ["还没收到", "显示签收没拿到", "少件/空包", "破损/错发"]);
-        }
-        return orderOut(state.order, "R5");
-      }
-      state.pending = "order"; state.request = "wismo";
-      return out("麻烦您提供一下订单号（例如 DY20261201008），我帮您判断是物流、少件还是破损。", "general", "R5", ["WISMO → 需要订单上下文", "槽位 → 追问订单号"], [], ["DY20261206001", "DY20261201008", "DY20261128003", "算了"]);
-    }
-
-    if (/我要退货|我想退货|申请退货|我要换货|我想换货|换一个/.test(t)) {
-      state.exchange = /换/.test(t);
-      state.pending = "days";
-      return out("请问您签收几天了？例如「3 天」或「8 天」，我帮您判断是否在时效内～", "aftersale", "R5", ["售后规则 → 缺少签收天数", "槽位 → 追问签收天数", "换货/退货分开处理"], [], ["3 天", "8 天", "不知道", "转人工"]);
-    }
-
-    if (/到了吗|到了没|到了没有|到货了吗|到没到/.test(t)) {
-      return clarify("您好～您是想问物流到货，还是退款到账？我帮您对应查一下～", ["物流到货", "退款到账", "转人工"], ["歧义 → 「到了吗」可能指物流或退款", "先澄清，不猜", "连续两次不明确 → 转人工"]);
-    }
-
-    if (t === "在哪" || t === "在哪里" || t === "在哪儿" || t === "在哪呢") {
-      return clarify("您好～您是想问商品在哪买、订单在哪看，还是物流到哪？我帮您对应处理～", ["商品在哪买", "订单在哪看", "物流到哪", "转人工"], ["歧义 → 「在哪」可能是商品/订单/物流", "先澄清，不猜", "连续两次不明确 → 转人工"]);
-    }
-
-    if (/订单在哪看|订单在哪里看|怎么查看订单/.test(t)) {
-      return out("您好～在「我的订单」页就能看到订单状态、物流和售后进度；您把订单号发我，我也可以直接帮您查～", "general", "R5", ["订单入口 → 自助说明", "不强行索要订单号"], [], ["提供订单号", "转人工"]);
-    }
-    if (/商品在哪买|在哪里买|在哪买|哪里买/.test(t)) {
-      return out("您好～在店铺商品页选好规格就能下单；您看的是哪款？我帮您找～", "general", "R5", ["商品入口 → 商品页购买说明", "不转人工"], [], ["看看搭配", "有什么优惠", "转人工"]);
-    }
-    if (/物流到货|物流在哪|物流到哪|查物流/.test(t)) {
-      if (state.order) return orderOut(state.order, "R5");
-      state.pending = "order"; state.request = "logistics";
-      return out("麻烦您提供一下订单号，我帮您查物流到哪了～", "general", "R5", ["物流 → 需要订单号", "槽位 → 追问订单号"], [], ["DY20261206001", "DY20261201008", "算了"]);
-    }
-    if (/退款到账|退款到哪|查退款/.test(t)) {
-      if (state.order) return orderOut(state.order, "R5");
-      state.pending = "order"; state.request = "refund";
-      return out("麻烦您提供一下订单号，我帮您查退款到账进度～", "general", "R5", ["退款 → 需要订单号", "槽位 → 追问订单号"], [], ["DY20261128003", "算了"]);
-    }
-
-    if (/没货|缺货|售罄|买不到/.test(t)) {
-      return out("抱歉，儿童保温杯暂时没货～同系列的大容量吸管杯（600ml · 316 不锈钢 · 8 小时保温，¥149）更接近，您看要不要我帮您对比一下？", "general", "R5", ["缺货 → 推荐相似款", "只推荐相关商品，不硬推"], [{ type: "product", product: { name: "大容量吸管杯", tagline: "600ml · 316 不锈钢 · 8 小时保温", price: 149, initial: "吸" } }], ["看看搭配", "转人工"]);
-    }
-    if (/还差多少|差多少|凑单|凑满|差一点|还差/.test(t)) {
-      return out("您好～您当前 ¥260，离满 300 减 50 还差 ¥40，杯刷套装（¥19）+ 杯套（¥29）一起刚好能凑上～", "general", "R5", ["满减 → 当前 ¥260，差 ¥40", "凑单建议 → 杯刷 + 杯套", "差太多不建议硬凑"], [{ type: "product", product: { name: "同色杯刷套装", tagline: "适配 P1 保温杯 · 2 支装", price: 19, initial: "刷" } }], ["看看搭配", "转人工"]);
-    }
-    if (/看看搭配|怎么搭配|给我推荐/.test(t)) {
-      return out("您好～我帮您看了一下，儿童保温杯可以这样搭：同色杯刷套装（适配 P1 保温杯 · 2 支装，¥19），杯刷清洁杯盖和吸管更方便。另外也可以看看便携杯套。需要的话，我帮您一起加进订单～", "general", "R5", ["用户主动问搭配", "推荐相关配件 → 杯刷 / 杯套", "不自动推销"], [{ type: "product", product: { name: "同色杯刷套装", tagline: "适配 P1 保温杯 · 2 支装", price: 19, initial: "刷" } }], ["有什么优惠", "转人工"]);
-    }
-    if (/能便宜点吗|有优惠吗|有什么优惠|优惠活动/.test(t)) {
-      return out("您好～这款我帮您介绍一下～当前可参与店铺满 300 减 50 活动，凑单更划算；价格我帮您按商品页当前活动算，尽量帮您搭配到最划算的组合～", "presale", "R5", ["场景 → 售前咨询", "FAQ F10 → 满 300 减 50", "不承诺改价"], [], ["看看搭配", "还差多少能满减", "转人工"]);
-    }
-    if (/什么时候发货|催发货|还没发货/.test(t)) {
-      return out("收到您的催发货，已经帮您记录加急～我帮您看一下物流～我们会在 48 小时内发货（预售款按详情页标注时间为准）。超时未发您随时找我，我帮您优先处理。今天 18:00 前我再帮您确认一次仓库进度，您不用一直盯着～", "shipping", "R5", ["场景 → 催发货", "FAQ F01 → 48 小时", "给确定时间，不解释太多"], [], ["看看搭配", "转人工"]);
-    }
-    if (/谢谢|感谢|辛苦|好的|收到/.test(t)) {
-      return out("不客气～还有问题随时找我。", "smalltalk", "R5", ["场景 → 闲聊", "礼貌收尾，不占人工"], [], DEFAULT_QUICK);
-    }
-    if (/投诉|12315|曝光|差评|假货|欺诈|赔偿/.test(t)) {
-      return out("非常理解您的心情，也很抱歉给您带来了不好的体验～我马上帮您转接专员，您不用重复描述，订单信息我会一起带过去。", "complaint", "R5", ["高危词 → 投诉/风险", "直接转人工", "先共情，不解释政策"], [{ type: "handoff", reason: "检测到投诉/风险词，需要专员马上处理" }], ["转人工", "我要退货"]);
-    }
-
-    return out("抱歉，我暂时没太理解您的具体需求～麻烦您再详细描述一下，比如是想问物流、退款、商品还是订单？", "general", "R5", ["未命中 FAQ/规则", "兜底 → 请用户补充描述", "高风险请求直接转人工"], [], DEFAULT_QUICK);
-  }
-
-  function updateWhy(res) {
-    var s = sceneOf(res.scene);
-    whyScene.className = "scene " + s.cls;
-    whyScene.textContent = s.label;
-    whySceneLabel.textContent = s.note;
-    whyRule.textContent = (res.rule || "R5") + " · " + (res.route === "human" ? "human" : "bot");
-    whyTrace.innerHTML = (res.trace && res.trace.length ? res.trace : ["按规则处理"]).map(function (x) { return "<div>" + esc(x) + "</div>"; }).join("");
-    var known = [];
-    if (state.order) {
-      known.push(["当前订单", state.order.no]);
-      known.push(["订单商品", state.order.item]);
-      known.push(["订单金额", "¥" + state.order.amount]);
-      if (state.days != null) known.push(["签收天数", state.days + " 天"]);
-    } else {
-      known.push(["当前订单", "未提供"]);
-      known.push(["购物车金额", "¥260"]);
-    }
-    whyKnown.innerHTML = known.map(function (x) { return "<div><span>" + esc(x[0]) + "</span><b>" + esc(x[1]) + "</b></div>"; }).join("");
-  }
-
-  function setQuick(items) {
-    quickRow.innerHTML = "";
-    (items || DEFAULT_QUICK).forEach(function (q) {
-      var b = document.createElement("button");
-      b.type = "button"; b.className = "quick"; b.textContent = q;
-      b.addEventListener("click", function () { send(q); });
-      quickRow.appendChild(b);
-    });
-  }
-
-  function send(text) {
-    var t = String(text || "").trim();
-    if (!t) return;
-    addMsg("user", esc(t).replace(/\n/g, "<br>"));
-    var res = reply(t);
-    setTimeout(function () {
-      addMsg("bot", esc(res.answer).replace(/\n/g, "<br>") + cardHTML(res.cards), res);
-      updateWhy(res);
-      setQuick(res.quick);
-    }, 180);
-    input.value = "";
-  }
-
-  form.addEventListener("submit", function (e) { e.preventDefault(); send(input.value); });
-  setQuick(DEFAULT_QUICK);
-  addMsg("bot", "您好，我是小禾～这是青禾的静态演示。您可以试试「我的快递到哪了」「我的东西呢」「到了吗」或「在哪」，右侧会同步显示场景、路由和思考过程。", { scene: "general", rule: "R5", route: "bot" });
-  updateWhy({ scene: "general", rule: "R5", route: "bot", trace: ["等待提问", "所有回答来自预置规则", "完整版为 Python 规则引擎"] });
-})();
-</script>
+<script src="assets/workbench/static-api.js"></script>
+<script src="assets/workbench/app.js"></script>
 </body>
 </html>
