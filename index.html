@@ -6,9 +6,9 @@
 <meta name="color-scheme" content="light dark">
 <meta name="theme-color" content="#f4f6fb">
 <title>Rsaaaa9 · AI 产品作品集</title>
-<meta name="description" content="Rsaaaa9 的 AI 产品作品集：青禾智服客服 AI、Twins 六人格助手、Pleadly 求职 Agent。关注可解释、可评估、可演示。">
+<meta name="description" content="我是 Rsaaaa9，独立做 AI 产品。这里记录项目、AI-native 工作方式、评估过程与演示版本。">
 <meta property="og:title" content="Rsaaaa9 · AI 产品作品集">
-<meta property="og:description" content="把 AI 产品做成能被解释、被验证、被演示的工作台。">
+<meta property="og:description" content="我是 Rsaaaa9，独立做 AI 产品。先定边界，再做最小版本，用真实问题测试并保留失败样本。">
 <meta property="og:image" content="assets/qinghe/scene-aftersale.png">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230A84FF'/%3E%3Ctext x='32' y='44' font-size='34' font-family='Arial' font-weight='700' text-anchor='middle' fill='white'%3ER%3C/text%3E%3C/svg%3E">
 <link rel="stylesheet" href="assets/site.css">
@@ -43,40 +43,26 @@
     <div class="hero-grid">
       <div>
         <span class="eyebrow"><i></i>AI PRODUCT · PORTFOLIO · 2026</span>
-        <h1>把 AI 产品做成能被解释、被验证、被演示的工作台。</h1>
-        <p class="lead">我做客服 AI、六人格助手和求职 Agent。关注的不只是「能不能回答」，而是边界、评测、场景和演示——让每个回答都有来处，每个转人工都有理由。</p>
-        <div class="btn-row">
-          <a class="btn btn-primary" href="#work">
-            看看最近在做
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
-          </a>
-          <a class="btn btn-ghost" href="https://github.com/Rsaaaa9" target="_blank" rel="noreferrer">GitHub</a>
-        </div>
-        <div class="hero-metrics" aria-label="项目数字">
-          <div class="metric"><b>3</b><span>最近在做</span></div>
-          <div class="metric"><b>6</b><span>AI 人格</span></div>
-          <div class="metric"><b>7</b><span>项目总数</span></div>
-          <div class="metric"><b>0</b><span>第三方依赖</span></div>
-        </div>
+        <h1>我是 Rsaaaa9，<br>独立做 AI 产品。</h1>
+        <p class="lead">目前主要做电商客服、人格化助手和求职工具三类项目。每个项目都从一个具体问题开始，我把它拆成可运行、可验证的部分；多数项目用 Python 标准库和原生前端写成，能在本地跑起来。</p>
+        <p class="lead">AI 参与调研、原型、实现、文案和评测，问题定义、边界判断和验收由我自己完成。它能把想法很快变成能跑的页面，也常给出看着合理的错答案，所以更多时间花在后半段：怎么发现它不对。判断不外包，也谈不上全自动。</p>
+        <p class="lead">一个项目通常先花几天做出能运行的最小版本，再用真实问题去测，完整版本大多在 2–4 周内成形，之后按失败样本继续迭代。青禾目前保留了 1300 条评估用例，其中 47 条失败没有删。</p>
       </div>
-      <div class="hero-visual" aria-hidden="true">
-        <div class="orbit"></div>
-        <div class="stack-card stack-a">
-          <div class="mini-label">Recently building</div>
-          <div class="mini-value">3 projects</div>
-          <div class="mini-sub">客服 AI · 六人格 · 求职 Agent</div>
+      <aside class="hero-visual" aria-label="工作方式与项目节奏">
+        <div class="hero-note">
+          <div class="note-head">
+            <span class="mini-label">How I work</span>
+            <span class="note-status"><i></i>AI-native</span>
+          </div>
+          <ol class="workflow">
+            <li><span class="step-no">01</span><div><b>先定边界</b><p>哪些交给规则、哪些交给模型、哪些必须转人工，先分清楚再动手。</p></div></li>
+            <li><span class="step-no">02</span><div><b>做最小版本</b><p>几天内做出能点开、能运行的原型，让问题尽早暴露。</p></div></li>
+            <li><span class="step-no">03</span><div><b>用真问题测</b><p>拿真实问法、长尾和对抗样例跑一遍，记录答错的位置。</p></div></li>
+            <li><span class="step-no">04</span><div><b>保留失败</b><p>不把评估调成全绿，也不改期望值凑通过；失败样本留在页面上，作为下一轮入口。</p></div></li>
+          </ol>
+          <div class="note-foot"><b>典型节奏</b>　原型几天 → 完整版本 2–4 周 → 按失败样本迭代</div>
         </div>
-        <div class="stack-card stack-b">
-          <div class="mini-label">Personas</div>
-          <div class="mini-value">6</div>
-          <div class="mini-sub"><span class="pulse-dot"></span>同一问题，六种回答</div>
-        </div>
-        <div class="stack-card stack-c">
-          <div class="mini-label">Projects</div>
-          <div class="mini-value">7</div>
-          <div class="mini-sub">3 个最近在做 + 4 个更多项目</div>
-        </div>
-      </div>
+      </aside>
     </div>
   </section>
 
