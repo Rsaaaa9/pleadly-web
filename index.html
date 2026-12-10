@@ -6,9 +6,9 @@
 <meta name="color-scheme" content="light dark">
 <meta name="theme-color" content="#f4f6fb">
 <title>Rsaaaa9 · AI 产品作品集</title>
-<meta name="description" content="我是 Rsaaaa9，独立做 AI 产品。这里记录项目、AI-native 工作方式、评估过程与演示版本。">
+<meta name="description" content="Rsaaaa9 的 AI 产品项目：青禾智服客服 AI、Twins 六人格助手、Pleadly 求职 Agent，以及更多工具。">
 <meta property="og:title" content="Rsaaaa9 · AI 产品作品集">
-<meta property="og:description" content="我是 Rsaaaa9，独立做 AI 产品。先定边界，再做最小版本，用真实问题测试并保留失败样本。">
+<meta property="og:description" content="青禾智服客服 AI、Twins 六人格助手、Pleadly 求职 Agent，以及更多项目。">
 <meta property="og:image" content="assets/qinghe/scene-aftersale.png">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230A84FF'/%3E%3Ctext x='32' y='44' font-size='34' font-family='Arial' font-weight='700' text-anchor='middle' fill='white'%3ER%3C/text%3E%3C/svg%3E">
 <link rel="stylesheet" href="assets/site.css">
@@ -39,42 +39,12 @@
 </header>
 
 <main>
-  <section class="hero wrap">
-    <div class="hero-grid">
-      <div>
-        <span class="eyebrow"><i></i>AI PRODUCT · PORTFOLIO · 2026</span>
-        <h1>我是 Rsaaaa9，<br>独立做 AI 产品。</h1>
-        <p class="lead">目前主要做电商客服、人格化助手和求职工具三类项目。每个项目都从一个具体问题开始，我把它拆成可运行、可验证的部分；多数项目用 Python 标准库和原生前端写成，能在本地跑起来。</p>
-        <p class="lead">AI 参与调研、原型、实现、文案和评测，问题定义、边界判断和验收由我自己完成。它能把想法很快变成能跑的页面，也常给出看着合理的错答案，所以更多时间花在后半段：怎么发现它不对。判断不外包，也谈不上全自动。</p>
-        <p class="lead">一个项目通常先花几天做出能运行的最小版本，再用真实问题去测，完整版本大多在 2–4 周内成形，之后按失败样本继续迭代。青禾目前保留了 1300 条评估用例，其中 47 条失败没有删。</p>
-      </div>
-      <aside class="hero-visual" aria-label="工作方式与项目节奏">
-        <div class="hero-note">
-          <div class="note-head">
-            <span class="mini-label">How I work</span>
-            <span class="note-status"><i></i>AI-native</span>
-          </div>
-          <ol class="workflow">
-            <li><span class="step-no">01</span><div><b>先定边界</b><p>哪些交给规则、哪些交给模型、哪些必须转人工，先分清楚再动手。</p></div></li>
-            <li><span class="step-no">02</span><div><b>做最小版本</b><p>几天内做出能点开、能运行的原型，让问题尽早暴露。</p></div></li>
-            <li><span class="step-no">03</span><div><b>用真问题测</b><p>拿真实问法、长尾和对抗样例跑一遍，记录答错的位置。</p></div></li>
-            <li><span class="step-no">04</span><div><b>保留失败</b><p>不把评估调成全绿，也不改期望值凑通过；失败样本留在页面上，作为下一轮入口。</p></div></li>
-          </ol>
-          <div class="note-foot"><b>典型节奏</b>　原型几天 → 完整版本 2–4 周 → 按失败样本迭代</div>
-        </div>
-      </aside>
-    </div>
-  </section>
-
-  <div class="wrap"><div class="rule"></div></div>
-
   <section class="section wrap" id="work">
     <div class="section-head">
       <div>
         <div class="kicker">Recently building</div>
         <h2>最近在做</h2>
       </div>
-      <p>下面只是最近在推进的三件事，不代表全部作品，也不是给某一个项目做专属页；更多项目在下面。</p>
     </div>
 
     <div class="project-grid">
@@ -111,7 +81,6 @@
         <div class="kicker">More projects</div>
         <h2>更多项目</h2>
       </div>
-      <p>一些把重复动作变简单的小工具，不都带 AI，但都尽量做到打开就能用。</p>
     </div>
 
     <div class="project-grid">
@@ -142,39 +111,6 @@
         <p>8 种植物 × 5 个生长阶段的像素习惯花园，用 Canvas 把坚持变成看得见的生长。</p>
         <div class="project-foot"><span class="tag">Canvas</span><span class="tag">Design</span></div>
       </a>
-    </div>
-  </section>
-
-  <section class="section wrap" id="approach">
-    <div class="section-head">
-      <div>
-        <div class="kicker">How I work</div>
-        <h2>我反复用的四条判断</h2>
-      </div>
-      <p>不是「让模型自由发挥」，而是把产品边界、知识、评测和表达拆开，各自做清楚。</p>
-    </div>
-    <div class="principles">
-      <div class="principle reveal"><div class="num">01</div><h3>风险优先于效率</h3><p>售后中、退款中、投诉、高客单优先转人工；多转一次是几分钟，错答一次政策是退款、差评和处罚。</p></div>
-      <div class="principle reveal"><div class="num">02</div><h3>政策不让模型生成</h3><p>FAQ 固定答案 + 生效时效；模型只做归纳、追问和兜底，不负责承诺退款、赔付或改价。</p></div>
-      <div class="principle reveal"><div class="num">03</div><h3>先接住，再澄清</h3><p>高歧义问题不猜、不踢皮球：先查上下文，再用选项澄清，最后才转人工，并带上完整上下文。</p></div>
-      <div class="principle reveal"><div class="num">04</div><h3>语气不改政策</h3><p>售前热情、售后克制、投诉共情、催发货给确定时间；场景层只包装表达，不改路由和判断。</p></div>
-    </div>
-  </section>
-
-  <section class="section wrap" id="about">
-    <div class="about reveal">
-      <div>
-        <div class="kicker">About</div>
-        <h2>把复杂链路拆成可验证的小步。</h2>
-        <p>我习惯先问「答错的代价是什么」，再决定谁答、怎么答、什么时候转人工。技术上偏好零依赖、可离线、可解释的实现；产品上喜欢把隐藏的判断做成看得见的标签、日志和评估。</p>
-        <p>这个站点本身也是零构建的静态页：没有框架、没有外部字体，打开就能看。</p>
-      </div>
-      <div class="about-list">
-        <div class="about-item"><b>AI 客服 / 对话产品</b><span>分流策略、FAQ 知识、多轮槽位、WISMO、转人工、日志归因、评估体系</span></div>
-        <div class="about-item"><b>Prompt / 人设 / RAG</b><span>六人格 Prompt 层、共享规则、System Prompt 预览、检索与工具调用</span></div>
-        <div class="about-item"><b>零依赖前端</b><span>原生 HTML / CSS / JS，iOS 风格、深浅色、移动端、可离线</span></div>
-        <div class="about-item"><b>评测与复盘</b><span>七类用例、真实失败、失败归因、周报四段、线上 badcase 回流</span></div>
-      </div>
     </div>
   </section>
 </main>
