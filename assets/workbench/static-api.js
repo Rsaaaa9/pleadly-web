@@ -358,6 +358,23 @@
       return askOrder(c, "logistics", "麻烦您提供一下订单号（例如 DY20261206001），我帮您查物流和售后进度。");
     }
 
+    // 明确问订单/物流/退款：先识别，不要掉进兜底
+    var bareOrder = /^(我的)?(订单|物流|快递|包裹|退款)(状态|进度|信息|详情)?[？?。！!]*$/.test(t) || /^查(我的)?(订单|物流|快递|退款)$/.test(t);
+    if (bareOrder) {
+      var known = order || (c.order_no ? (data.orders || []).find(function (x) { return x.order_no === c.order_no; }) : null);
+      if (known) {
+        if (/退款/.test(t)) {
+          return resp("您好～已帮您查到订单 " + known.order_no + "（" + known.item + "，¥" + known.amount + "）。当前没有进行中的退款申请；需要的话，我帮您在订单页发起申请～", {
+            scene: "aftersale", ctx: Object.assign({}, c, { order_no: known.order_no, order_status: known.status, amount: known.amount, sku: known.sku }),
+            trace: ["订单 → " + known.order_no, "退款 → 当前没有进行中申请"], cards: [{ type: "order", order: known }], quick: ["退款进度", "转人工"]
+          });
+        }
+        return orderAnswer(known, c, "general");
+      }
+      var request = /退款/.test(t) ? "refund" : "logistics";
+      return askOrder(c, request, "您好～请提供一下订单号（例如 DY20261206001），我帮您查" + (/退款/.test(t) ? "退款进度" : "订单和物流") + "～");
+    }
+
     // WISMO
     if (/我的东西呢|我的快递呢|我的包裹呢|我的货呢/.test(t)) {
       var o = order || (c.order_no ? (data.orders || []).find(function (x) { return x.order_no === c.order_no; }) : null);
@@ -495,7 +512,7 @@
       return resp("不客气～还有问题随时找我。", { ctx: c, scene: "smalltalk", trace: ["场景 → 闲聊", "礼貌收尾，不占人工"] });
     }
     if (/在吗|在不在|你好|您好/.test(t)) {
-      return resp("在的～我是小禾，查物流、开发票、退换货都可以，请问需要什么帮助？", { ctx: c, scene: "smalltalk", trace: ["场景 → 闲聊", "主动询问需求"] });
+      return resp("在的～我是小禾，请问需要什么帮助？", { ctx: c, scene: "smalltalk", trace: ["场景 → 闲聊", "中性开场，不预设业务"] });
     }
     return resp("抱歉，我暂时没太理解您的具体需求～麻烦您再详细描述一下，比如是想问物流、退款、商品还是订单？", {
       ctx: c, trace: ["未命中 FAQ/规则", "兜底 → 请用户补充描述"],
