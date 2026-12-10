@@ -73,6 +73,10 @@ img { max-width: 100%; display: block; }
 .wrap { width: min(100% - 36px, var(--max)); margin: 0 auto; }
 .mixed { color: var(--muted); }
 .mono { font-family: var(--mono); }
+.sr-only {
+  position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+  overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0;
+}
 
 /* nav */
 .nav {
