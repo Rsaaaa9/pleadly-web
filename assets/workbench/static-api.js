@@ -645,6 +645,7 @@
       .replace(/^#{1,6}\s+/gm, "")
       .replace(/`{1,3}/g, "")
       .replace(/<[^>]+>/g, "")
+      .replace(/\\n/g, String.fromCharCode(10))
       .trim();
   }
 
