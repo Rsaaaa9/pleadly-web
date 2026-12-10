@@ -90,6 +90,7 @@
   const CAT_COLORS = {
     "正常": "green", "知识缺": "orange", "知识过期": "red", "意图错": "purple",
     "话术差": "orange", "该转未转": "red", "待标注": "", "长难句": "purple",
+    "实时会话": "blue",
   };
 
   const ISSUE_LABELS = {
@@ -944,8 +945,9 @@
     $("#evalFacts").innerHTML = `
       <span class="eval-fact">引擎 <b>${esc(data.engine || "local")}</b></span>
       <span class="eval-fact">用例 <b>${total}</b></span>
-      <span class="eval-fact">最近运行 <b>${esc(fmtTime(data.last_run) || "—")}</b></span>`;
-    $("#evalNote").textContent = `共 ${total} 条用例 · ${evaluated} 条有结果`;
+      <span class="eval-fact">最近运行 <b>${esc(fmtTime(data.last_run) || "—")}</b></span>
+      ${data.live_count ? `<span class="eval-fact">实时会话 <b>${data.live_count}</b> 条待看</span>` : ""}`;
+    $("#evalNote").textContent = `共 ${total} 条用例 · ${evaluated} 条有结果${data.live_count ? ` · 实时会话 ${data.live_count} 条待看` : ""}`;
 
     $("#evalCats").innerHTML = (data.categories || []).map((c) => `
       <div class="cat-card">

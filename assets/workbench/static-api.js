@@ -134,7 +134,8 @@
       ctx: baseCtx(opts.ctx),
       scene: m.scene,
       scene_label: m.label,
-      style_note: m.note
+      style_note: m.note,
+      _paused: !!(opts.ctx && opts.ctx._paused)
     };
   }
 
@@ -211,6 +212,44 @@
     }
     if ((c.amount || 0) > 1000) {
       return handoff("分流规则 R4：高客单（> 1000 元）", "R4", c, "您好～这笔订单金额较高，我帮您转接专员更稳妥地跟进～", "aftersale");
+    }
+
+    // 用户没回答槽位、转而问别的问题：先放一放，别一直卡在追问里
+    var paused = false;
+    if (s.pending) {
+      var slotLike;
+      if (s.pending === "days") {
+        slotLike = /^\s*(\d+|不知道|忘了|不确定|算了|不用了|取消)\s*(天|days?)?\s*$/i.test(t);
+      } else if (s.pending === "order_no") {
+        slotLike = /(DY\d{8,}|\d{10,}|算了|不用了|取消)/i.test(t);
+      } else if (s.pending === "issue_type") {
+        slotLike = /^(还没收到|显示签收没拿到|少件\/空包|破损\/错发|少件|空包|破损|错发|没收到)/.test(t);
+      } else {
+        slotLike = true;
+      }
+      if (!slotLike) {
+        s.pending = null;
+        s.request = null;
+        s.exchange = false;
+        paused = true;
+        c._paused = true;
+      }
+    }
+
+    var yesNo = /^(要|需要|可以|好呀|好的|加吧|一起|不要|不用|不需要|不要了|不用了|不了|不加了|先不要)[。.!！?\s]*$/i.test(t);
+    if (s.lastOffer && !yesNo) s.lastOffer = null;
+    if (yesNo && s.lastOffer) {
+      var offer = s.lastOffer;
+      s.lastOffer = null;
+      if (/^(要|需要|可以|好呀|好的|加吧|一起)/i.test(t)) {
+        return resp("好呀～那我把" + offer.name + "一起记上，结算时您确认一下就好～", {
+          ctx: c, trace: ["上下文 → 用户确认加购", "商品 → " + offer.name],
+          cards: [{ type: "product", product: offer }], quick: ["有什么优惠", "转人工"]
+        });
+      }
+      return resp("好的～那就不加啦，先按您需要的来。后面想搭配随时跟我说～", {
+        ctx: c, trace: ["上下文 → 用户拒绝加购", "不再重复推荐"], quick: ["看看搭配", "转人工"]
+      });
     }
 
     // pending order
@@ -413,6 +452,7 @@
       var rel = { P1: "P4", P2: "P6", P3: "P2", P7: "P1" }[c.sku] || "P4";
       var rp = (data.products || []).find(function (p) { return p.sku === rel; });
       if (rp) {
+        s.lastOffer = rp;
         return resp("您好～我帮您看了一下，这款可以这样搭：" + rp.name + "（" + rp.tagline + "，¥" + rp.price + "）。需要的话，我帮您一起加进订单～", {
           ctx: c, trace: ["用户主动问搭配", "推荐相关配件"], cards: [{ type: "product", product: rp }], quick: ["有什么优惠", "转人工"]
         });
@@ -699,6 +739,93 @@
     });
   }
 
+  var LIVE_KEY = "qh_live_turns";
+  var LABEL_KEY = "qh_live_labels";
+
+  function readStore(key, fallback) {
+    try {
+      var raw = localStorage.getItem(key);
+      return raw ? JSON.parse(raw) : fallback;
+    } catch (e) {
+      return fallback;
+    }
+  }
+
+  function writeStore(key, value) {
+    try { localStorage.setItem(key, JSON.stringify(value)); } catch (e) {}
+  }
+
+  function liveTurns() {
+    var rows = readStore(LIVE_KEY, []);
+    return Array.isArray(rows) ? rows : [];
+  }
+
+  function liveLabels() {
+    var rows = readStore(LABEL_KEY, {});
+    return rows && typeof rows === "object" ? rows : {};
+  }
+
+  function applyLiveLabel(row) {
+    var labels = liveLabels();
+    var lab = labels[row.id];
+    if (!lab) return row;
+    return Object.assign({}, row, { category: lab.category, labeled: true, note: lab.note || "" });
+  }
+
+  function localIso() {
+    var d = new Date();
+    return new Date(d.getTime() - d.getTimezoneOffset() * 60000).toISOString().slice(0, 19);
+  }
+
+  function recordLive(body, res) {
+    var text = String(body.text || "").trim();
+    if (!text) return;
+    var row = {
+      id: "live-" + Date.now() + "-" + Math.random().toString(36).slice(2, 7),
+      ts: localIso(),
+      session: body.session_id || "default",
+      source: "chat",
+      demo: false,
+      live: true,
+      text: text,
+      turns: [text],
+      ctx: res.ctx || body.ctx || {},
+      route: res.route || "bot",
+      rule: res.rule || "R5",
+      answer: res.answer || res.ask || "",
+      ask: res.ask || null,
+      reason: res.reason || "",
+      trace: res.trace || [],
+      steps: res.steps || [],
+      category: "待标注"
+    };
+    var rows = liveTurns();
+    rows.unshift(row);
+    writeStore(LIVE_KEY, rows.slice(0, 300));
+  }
+
+  function liveResultRows() {
+    var labels = liveLabels();
+    return liveTurns().map(function (row) {
+      var lab = labels[row.id];
+      return {
+        id: row.id,
+        category: lab ? lab.category : "实时会话",
+        text: row.text,
+        turns: row.turns,
+        ctx: row.ctx,
+        expected: null,
+        passed: null,
+        actual: row.answer || "",
+        route: row.route,
+        rule: row.rule,
+        scene: row.scene || null,
+        live: true,
+        ts: row.ts
+      };
+    });
+  }
+
   window.fetch = function (input, init) {
     var url = typeof input === "string" ? input : (input && input.url) || "";
     if (url.indexOf("/api/") !== 0 && url.indexOf("/api/") < 0) return nativeFetch(input, init);
@@ -712,23 +839,46 @@
       if (path === "/api/knowledge") return json(view.knowledge);
       if (path === "/api/logs") {
         var limit = parseInt(u.searchParams.get("limit") || "250", 10);
-        var rows = view.logs.slice(0, Math.max(1, Math.min(limit, 2500)));
+        var live = liveTurns().map(applyLiveLabel);
+        var base = view.logs.map(applyLiveLabel);
+        var rows = live.concat(base).sort(function (a, b) { return String(b.ts).localeCompare(String(a.ts)); });
+        var allLive = liveTurns().map(applyLiveLabel);
         return json({
-          rows: rows, total: view.report.total, handoff_rate: view.report.handoff_rate,
-          unlabeled: view.report.unlabeled, demo_count: view.report.demo_count
+          rows: rows.slice(0, Math.max(1, Math.min(limit, 2500))),
+          total: view.report.total + allLive.length,
+          handoff_rate: view.report.handoff_rate,
+          unlabeled: allLive.filter(function (r) { return !r.labeled && r.category === "待标注"; }).length,
+          demo_count: view.report.demo_count
         });
       }
-      if (path === "/api/eval" && (!init.method || init.method === "GET")) return json(view.eval);
-      if (path === "/api/eval") return json(view.eval);
+      if (path === "/api/eval" && (!init.method || init.method === "GET")) {
+        var liveRows = liveResultRows();
+        return json(Object.assign({}, view.eval, { results: liveRows.concat(view.eval.results), live_count: liveRows.length }));
+      }
+      if (path === "/api/eval") {
+        var liveRows2 = liveResultRows();
+        return json(Object.assign({}, view.eval, { results: liveRows2.concat(view.eval.results), live_count: liveRows2.length }));
+      }
       if (path === "/api/report") return json(view.report);
       if (path === "/api/chat") {
         var sid = body.session_id || "default";
         var staticRes = staticChat(body.text || "", body.ctx || {}, data, sid);
-        return llmAnswer(body.text || "", staticRes, data).then(function (out) { return json(out); });
+        if (staticRes._paused && staticRes.answer) {
+          staticRes.answer = "好的，刚才的问题先放一放～" + staticRes.answer;
+        }
+        return llmAnswer(body.text || "", staticRes, data).then(function (out) {
+          recordLive(body, out);
+          return json(out);
+        });
       }
       if (path === "/api/session/ctx") return json({ ok: true, ctx: baseCtx(body.ctx || {}) });
       if (path === "/api/session/reset") { SESSIONS[body.session_id || "default"] = { pending: null, request: null, days: null, exchange: false, order: null }; return json({ ok: true }); }
-      if (path === "/api/label") return json({ ok: true, label: { category: body.category || "正常", note: body.note || "" } });
+      if (path === "/api/label") {
+        var labels = liveLabels();
+        labels[body.id] = { category: body.category || "正常", note: body.note || "", ts: Date.now() };
+        writeStore(LABEL_KEY, labels);
+        return json({ ok: true, label: labels[body.id] });
+      }
       if (path === "/api/health") return json({ ok: true, static: true });
       return json({ error: "静态演示未实现该接口" }, 404);
     }).catch(function (err) {
