@@ -847,7 +847,7 @@
           rows: rows.slice(0, Math.max(1, Math.min(limit, 2500))),
           total: view.report.total + allLive.length,
           handoff_rate: view.report.handoff_rate,
-          unlabeled: allLive.filter(function (r) { return !r.labeled && r.category === "待标注"; }).length,
+          unlabeled: view.report.unlabeled + allLive.filter(function (r) { return !r.labeled && r.category === "待标注"; }).length,
           demo_count: view.report.demo_count
         });
       }
