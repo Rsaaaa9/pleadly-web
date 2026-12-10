@@ -82,14 +82,14 @@
   const PAGE_META = {
     chat: { title: "对话", sub: "分流 · 意图 · 知识 · 多轮 · 兜底" },
     logs: { title: "会话日志", sub: "分层抽样 · 五类归因 · 思考过程" },
-    eval: { title: "效果评估", sub: "正常 / 边界 / 对抗 / 多轮 / 知识 / 长难句" },
+    eval: { title: "效果评估", sub: "正常 / 边界 / 对抗 / 多轮 / 知识 / 长难句 / 长尾" },
     report: { title: "数据周报", sub: "量 · 质 · 体验 · 钱" },
     kb: { title: "知识库", sub: "FAQ · 商品属性 · 售后流程 · 分流规则" },
   };
 
   const CAT_COLORS = {
     "正常": "green", "知识缺": "orange", "知识过期": "red", "意图错": "purple",
-    "话术差": "orange", "该转未转": "red", "待标注": "", "长难句": "purple",
+    "话术差": "orange", "该转未转": "red", "待标注": "", "长难句": "purple", "长尾": "purple",
     "实时会话": "blue",
   };
 
@@ -940,7 +940,7 @@
     $("#evalDesc").textContent = !evaluated
       ? "点击「重新运行」跑一遍固定用例。失败用例会自动写入会话日志的待标注队列。"
       : failed === 0
-        ? "正常、边界、对抗、多轮、知识、长难句六类全部通过。每次改动后都应重跑，防止修 A 坏 B。"
+        ? "正常、边界、对抗、多轮、知识、长难句、长尾七类全部通过。每次改动后都应重跑，防止修 A 坏 B。"
         : "失败用例已进入会话日志「待标注」，可在日志页查看期望 vs 实际并人工归因。";
     $("#evalFacts").innerHTML = `
       <span class="eval-fact">引擎 <b>${esc(data.engine || "local")}</b></span>

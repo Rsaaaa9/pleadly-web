@@ -14,7 +14,7 @@
   try { aiToken = sessionStorage.getItem(AI_KEY) || ""; } catch (e) {}
   var ready = Promise.all([
     "faq.json", "products.json", "policy.json", "orders.json",
-    "after_sales.json", "cases.json", "demo_turns.json"
+    "after_sales.json", "cases.json", "demo_turns.json", "eval_snapshot.json"
   ].map(function (name) {
     return nativeFetch(BASE + name).then(function (r) {
       if (!r.ok) throw new Error("missing " + name);
@@ -23,11 +23,11 @@
   })).then(function (rows) {
     return {
       faq: rows[0], products: rows[1], policy: rows[2], orders: rows[3],
-      after_sales: rows[4], cases: rows[5], demo: rows[6]
+      after_sales: rows[4], cases: rows[5], demo: rows[6], eval_snapshot: rows[7]
     };
   });
 
-  var CATEGORY_ORDER = ["正常", "边界", "对抗", "多轮", "知识", "长难句"];
+  var CATEGORY_ORDER = ["正常", "边界", "对抗", "多轮", "知识", "长难句", "长尾"];
   var TONE = {
     "物流": "我帮您看一下物流～",
     "售后": "很抱歉给您添麻烦了，我帮您确认一下售后～",
@@ -544,21 +544,24 @@
       });
     }));
     var cases = data.cases || [];
-    var evalResults = cases.map(function (c) {
+    var snap = data.eval_snapshot || null;
+    var evalResults = snap && snap.results ? snap.results : cases.map(function (c) {
       return {
         id: c.id, category: c.category, text: (c.turns || [c.text || ""]).join(" / "),
         turns: c.turns || [c.text || ""], ctx: c.ctx || {}, expected: c.expect || {},
-        passed: true, actual: "静态快照：本地引擎已通过", route: (c.expect || {}).route,
+        passed: true, actual: "静态快照", route: (c.expect || {}).route,
         rule: (c.expect || {}).rule || "R5", scene: (c.expect || {}).scene || null,
         ts: nowIso()
       };
     });
-    var evalRows = evalResults.slice(0, 159).map(function (r, i) {
+    var orderedEval = evalResults.filter(function (r) { return !r.passed; })
+      .concat(evalResults.filter(function (r) { return r.passed; }));
+    var evalRows = orderedEval.slice(0, 220).map(function (r, i) {
       return {
         id: "eval-" + r.id, ts: new Date(Date.now() - i * 1000).toISOString().slice(0, 19),
         source: "eval", text: r.text, turns: r.turns, ctx: r.ctx, route: r.route,
-        rule: r.rule, answer: r.actual, reason: "", trace: [], category: "正常",
-        demo: false, case_id: r.id, passed: true
+        rule: r.rule, answer: r.actual, reason: r.detail || "", trace: [], category: r.passed ? "正常" : "待标注",
+        demo: false, case_id: r.id, passed: r.passed
       };
     });
     var logs = demo.concat(evalRows).sort(function (a, b) { return String(b.ts).localeCompare(String(a.ts)); });
@@ -601,8 +604,8 @@
         total: demo.length + evalResults.length,
         chat_turns: demo.length,
         eval_runs: evalResults.length,
-        eval_pass: evalResults.length,
-        eval_rate: 1,
+        eval_pass: (snap && typeof snap.passed === "number") ? snap.passed : evalResults.length,
+        eval_rate: (snap && typeof snap.rate === "number") ? snap.rate : 1,
         by_route: byRoute,
         by_category: byCategory,
         top_reasons: Object.keys(reasons).map(function (k) { return [k, reasons[k]]; }).sort(function (a, b) { return b[1] - a[1]; }).slice(0, 5),
@@ -616,7 +619,12 @@
         real_count: evalResults.length,
         recent_failures: []
       },
-      eval: {
+      eval: snap ? {
+        total: snap.total, evaluated: snap.evaluated, passed: snap.passed,
+        rate: snap.rate, categories: snap.categories || categories,
+        results: evalResults, failures: snap.failures || [],
+        last_run: snap.last_run, engine: snap.engine || "local"
+      } : {
         total: evalResults.length, evaluated: evalResults.length, passed: evalResults.length,
         rate: 1, categories: categories, results: evalResults, failures: [],
         last_run: nowIso(), engine: "local"
@@ -864,7 +872,7 @@
           rows: rows.slice(0, Math.max(1, Math.min(limit, 2500))),
           total: view.report.total + allLive.length,
           handoff_rate: view.report.handoff_rate,
-          unlabeled: view.report.unlabeled + allLive.filter(function (r) { return !r.labeled && r.category === "待标注"; }).length,
+          unlabeled: view.report.unlabeled + (view.eval.failures ? view.eval.failures.length : 0) + allLive.filter(function (r) { return !r.labeled && r.category === "待标注"; }).length,
           demo_count: view.report.demo_count
         });
       }

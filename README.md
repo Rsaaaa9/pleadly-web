@@ -28,7 +28,7 @@
 - 「到了吗」「在哪」→ 先澄清，连续两次不明确转人工
 - 「没货了怎么办」「还差多少能满减」「看看搭配」→ 克制推荐与商品卡
 
-完整版是本地 Python 引擎（5 个页面、200 FAQ、1200 条评估用例），源码：[douyin-ai-customer-service](https://github.com/Rsaaaa9/douyin-ai-customer-service)。
+完整版是本地 Python 引擎（5 个页面、200 FAQ、1300 条评估用例），源码：[douyin-ai-customer-service](https://github.com/Rsaaaa9/douyin-ai-customer-service)。
 
 ## AI 模式（密码）
 
